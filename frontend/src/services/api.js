@@ -14,6 +14,16 @@ const api = axios.create({
 });
 
 
+// Demo password is entered by the user, never embedded in the build.
+api.interceptors.request.use(config => {
+    if (import.meta.env.VITE_DEMO_PROTECTED === "true") {
+        const password = sessionStorage.getItem("interviewer_demo_password");
+        if (password) config.headers["X-Demo-Password"] = password;
+    }
+    return config;
+});
+export const verifyDemoAccess = async () => (await api.get("/api/demo/access")).data;
+
 // Backend health
 
 export const getHealth = async () =>

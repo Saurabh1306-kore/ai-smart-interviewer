@@ -1,4 +1,4 @@
-import { downloadInterviewReport } from "./services/api";
+import { downloadInterviewReport, verifyDemoAccess } from "./services/api";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import AdvancedDashboard from "./pages/Dashboard";
 import MLDiagnostics from "./pages/MLDiagnostics";
@@ -1049,7 +1049,39 @@ function ModelsPage() {
 // 9. APPLICATION ROUTING
 // ==========================================
 
+function DemoGate({children}) {
+    const [allowed, setAllowed] = useState(import.meta.env.VITE_DEMO_PROTECTED !== "true");
+    const [password, setPassword] = useState("");
+    const [error, setError] = useState("");
+    const [busy, setBusy] = useState(false);
+    async function verify(value) {
+        setBusy(true); setError("");
+        sessionStorage.setItem("interviewer_demo_password", value);
+        try { await verifyDemoAccess(); setAllowed(true); }
+        catch (e) { sessionStorage.removeItem("interviewer_demo_password"); setError(e.response?.status === 401 ? "Incorrect demo password." : "Backend unavailable. Please retry after startup."); }
+        finally { setBusy(false); }
+    }
+    useEffect(() => {
+        if (import.meta.env.VITE_DEMO_PROTECTED === "true") {
+            const saved = sessionStorage.getItem("interviewer_demo_password");
+            if (saved) verify(saved);
+        }
+    }, []);
+    if (allowed) return children;
+    return <main style={{maxWidth:460, margin:"10vh auto", padding:24}}>
+        <form className="card" onSubmit={e => {e.preventDefault(); verify(password);}}>
+            <h1>AI Smart Interviewer</h1><p>Enter the practical demo access password.</p>
+            <input type="password" required value={password} onChange={e=>setPassword(e.target.value)} autoComplete="current-password" />
+            {error && <p className="error">{error}</p>}
+            <button className="btn" disabled={busy}>{busy ? "Connecting..." : "Open Demo"}</button>
+        </form></main>;
+}
+
 export default function App() {
+    return <DemoGate><InterviewApplication /></DemoGate>;
+}
+
+function InterviewApplication() {
 
     return (
         <BrowserRouter>

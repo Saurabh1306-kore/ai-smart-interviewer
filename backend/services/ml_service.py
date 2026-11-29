@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 from functools import lru_cache
-from sentence_transformers import SentenceTransformer
+from backend.services.embedding_runtime import create_embedding_model
 
 from backend.config import MODELS_DIR, MODEL_CONFIG_PATH
 
@@ -59,10 +59,7 @@ class MLService:
             MODELS_DIR / "kmeans.joblib"
         )
 
-        self.embedding_model = SentenceTransformer(
-            self.config["embedding_model"],
-            device="cpu"
-        )
+        self.embedding_model = create_embedding_model(self.config["embedding_model"])
 
         print("ALL ML MODELS LOADED SUCCESSFULLY")
 

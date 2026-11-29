@@ -59,3 +59,6 @@ sentence_embeddings.npz
 
 # Private human review data
 human_validation_sample*.csv
+
+/phase18_onnx_results.json
+/phase18_pytorch_results.json

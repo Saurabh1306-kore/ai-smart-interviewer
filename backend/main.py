@@ -1,4 +1,8 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+import os
+import secrets
+import asyncio
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.config import (
@@ -18,6 +22,39 @@ app = FastAPI(
         "and Personalized Feedback System"
     )
 )
+
+DEMO_PASSWORD = os.getenv("DEMO_PASSWORD", "")
+PRODUCTION = os.getenv("APP_ENV", "local") == "production"
+if PRODUCTION and len(DEMO_PASSWORD) < 24:
+    raise RuntimeError("Production requires a strong DEMO_PASSWORD (24+ characters)")
+if PRODUCTION and os.getenv("EMBEDDING_RUNTIME") != "onnx":
+    raise RuntimeError("Production requires ONNX runtime")
+
+evaluation_lock = asyncio.Lock()
+
+@app.middleware("http")
+async def protect_demo(request: Request, call_next):
+    path = request.url.path
+    if DEMO_PASSWORD and path not in ("/", "/api/health") and request.method != "OPTIONS":
+        supplied = request.headers.get("X-Demo-Password", "")
+        if not secrets.compare_digest(supplied.encode(), DEMO_PASSWORD.encode()):
+            return JSONResponse({"detail": "Demo access denied"}, status_code=401)
+    if PRODUCTION and request.method == "POST" and path.startswith("/api/interview/"):
+        if evaluation_lock.locked():
+            return JSONResponse({"detail": "Server busy. Please retry shortly."}, status_code=429)
+        async with evaluation_lock:
+            return await call_next(request)
+    return await call_next(request)
+
+@app.get("/api/demo/access")
+def demo_access():
+    return {"authorized": True}
+
+@app.on_event("startup")
+def preload_production_models():
+    if PRODUCTION:
+        from backend.services.ml_service import get_ml_service
+        get_ml_service()
 
 app.add_middleware(
     CORSMiddleware,

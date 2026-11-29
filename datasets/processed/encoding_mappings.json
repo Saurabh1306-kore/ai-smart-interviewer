@@ -1,0 +1,20 @@
+{
+    "answer_label_mapping": {
+        "Irrelevant": 0,
+        "Partially Relevant": 1,
+        "Relevant": 2
+    },
+    "difficulty_mapping": {
+        "Beginner": 0,
+        "Intermediate": 1,
+        "Advanced": 2
+    },
+    "input_columns": [
+        "Cleaned_Question",
+        "Cleaned_Reference_Answer",
+        "Cleaned_Candidate_Answer",
+        "Cleaned_Expected_Keywords",
+        "Encoded_Difficulty",
+        "Job_Role"
+    ]
+}

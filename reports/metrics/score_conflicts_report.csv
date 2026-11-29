@@ -1,0 +1,233 @@
+Question_Group_ID,Normalized_Answer,Total_Records,Unique_Labels,Unique_Scores
+00893522fc38a663,"i prioritize tasks, break work into manageable steps and communicate early if deadlines are at risk.",2,1,2
+0175a7cb8ee4984a,maintain output voltage within operating limits.,2,1,2
+017d510b896ee9ca,blocking join in constrained pools.,2,1,2
+0291653b82b826fa,capacitor near ic supply pins.,2,1,2
+06135157e15b3e46,tests depending on execution order.,2,1,2
+089008c1953a8593,"check supply rails, shorts, grounding, component orientation and signals against the schematic using appropriate instruments.",2,1,2
+0ab097acc4b5e6b4,a programming language,2,1,2
+0ab097acc4b5e6b4,"a statically typed, object-oriented language commonly compiled to jvm bytecode.",2,1,2
+0b24442b3b9e4a9b,requires sufficient sampling for bandlimited reconstruction.,2,1,2
+0bf2dc58a7758173,list<string>.,2,1,2
+0bf2dc58a7758173,type parameters,2,1,2
+0dcb328f8766035a,runs java programs,2,1,2
+0dcb328f8766035a,the java virtual machine executes bytecode and manages runtime services.,2,1,2
+0ea58bf1a64c0753,filtering versus response speed.,2,1,2
+0f5ebdbc5bf4aeed,place capacitors close to pins.,2,1,2
+109dde2d07551be6,partial updates on failure.,2,1,2
+11985ad073150405,a shutdown flag.,2,1,2
+11985ad073150405,visibility of field updates,2,1,2
+1288796d8a65a8c6,fast regression checks versus incomplete coverage.,2,1,2
+1323d467f25a45c0,value semantics versus mutable key hazards.,2,1,2
+151c9f32e23c61b5,choose a consistent comparator.,2,1,2
+15afb79e41021463,represent vertices and edges.,2,1,2
+1742bf5bccf06255,use try-with-resources and pooling.,2,1,2
+18b302869d85b5c2,a circuit or algorithm that passes lower frequencies and attenuates higher frequencies.,2,1,2
+1b04b80f4b455481,the algebraic sum of voltages around a closed loop is zero in the lumped circuit model.,2,1,2
+1b37d0317c13b5a6,occurs when inductive and capacitive reactances cancel.,2,1,2
+1f11edc8aa68ca67,type safety versus erasure limitations.,2,1,2
+1f76989385a40de6,commit or roll back as a unit.,2,1,2
+206359deadde9c35,account for drops and load current.,2,1,2
+21ae94e364d7c113,trigger handlers for events.,2,1,2
+22f34d532d2f5c2f,quantization and settling errors.,2,1,2
+23245fc76d7136f4,select suitable logic-level device and driver.,2,1,2
+24388a9b502d8417,stores reusable results.,2,1,2
+272012637c6ddfda,account for load or buffer output.,2,1,2
+27882fb1478fd247,dynamic extensibility versus complexity.,2,1,2
+293bf6dc720beac6,automatic application configuration,2,1,2
+293bf6dc720beac6,rest controller with auto-configuration.,2,1,2
+29ce089851a9dfa6,use orelse or map.,2,1,2
+2b747aad09fcb18c,accelerates selected queries.,2,1,2
+2bf1262384e986e1,a component that stores energy in a magnetic field.,2,1,2
+2f8a052a99d1cffe,logical equality and consistent hashes,2,1,2
+2f8a052a99d1cffe,value objects used in hashset.,2,1,2
+31ea09d9bb7a857a,store one bit of state.,2,1,2
+33f498c47dfd6c54,ordered access versus logarithmic lookup.,2,1,2
+34b6826e230eeb2a,a component that stores energy in an electric field.,2,1,2
+36271d30cc00be13,consistency versus locking and latency.,2,1,2
+39ad70e150e74324,assuming defaults suit production.,2,1,2
+3a4f00db5072afe0,buffer asynchronous work.,2,1,2
+3b7923ebd00ea46c,buck converter for 5 v rail.,2,1,2
+3e70423d9cea5125,comparator inconsistent with equality can surprise.,2,1,2
+3f82251bc8567c3d,streams cannot be reused after terminal operation.,2,1,2
+4138f752061f6cce,convert alternating input to unidirectional output.,2,1,2
+421482c63dcc10d0,build and dependency management,2,1,2
+421482c63dcc10d0,mvn test.,2,1,2
+42f255c430faddda,use defined logic levels.,2,1,2
+43a938c1575ddd48,pcb ground plane.,2,1,2
+45bd2771724a4b10,insufficient gate drive increases losses.,2,1,2
+490f9bf68f1464fa,declarative code versus debugging complexity.,2,1,2
+49c9b324be01adac,keep handlers short.,2,1,2
+4a8368af74e91798,selectivity versus bandwidth.,2,1,2
+4a8df873099d593a,thread safety versus allocation cost.,2,1,2
+4b1954596ac63ba9,direct control versus boilerplate.,2,1,2
+4d7879ebfe2c3d44,sample audio above twice highest frequency.,2,1,2
+4f313915d4dc2584,voltage equals current times resistance: v = ir.,2,1,2
+509c210e9164cfd2,use atomicinteger or locks.,2,1,2
+519f428a36a47963,inspect heap and remove unwanted references.,2,1,2
+526068d8009876f5,standard lifecycle versus configuration complexity.,2,1,2
+5304c026b48eb270,map keys to values using hashes.,2,1,2
+542a1b31683536be,incorrect prescaler.,2,1,2
+54afa2241b19cc1d,compose stages and handle exceptions.,2,1,2
+556d489e8e2a287b,defining methods with the same name but different parameter lists.,2,1,2
+556d489e8e2a287b,reuse a method name,2,1,2
+5596924a4ace0b8d,a mechanism allowing a subclass to extend behavior from a superclass.,2,1,2
+5596924a4ace0b8d,reuse code,2,1,2
+559bb813871858f5,a container for possible absence,2,1,2
+559bb813871858f5,optional.ofnullable(value).,2,1,2
+571bbf7ec96cd914,"i assess urgency and impact, plan milestones, and communicate trade-offs with stakeholders.",2,1,2
+598927d22dc348c3,manages interface changes.,2,1,2
+5b1958a7dbc5d7ef,coordination of shared access using mechanisms such as synchronized locks to prevent races.,2,1,2
+5e10b042dfa49b52,group changes with consistency guarantees.,2,1,2
+61e45c8cfa3b71a2,a semiconductor device that primarily conducts current in one direction.,2,1,2
+62b1ac7b8b46405f,use gate voltage to control channel conduction.,2,1,2
+639cef0304beebef,compact data carriers,2,1,2
+639cef0304beebef,"record point(int x,int y).",2,1,2
+6452d38ceb1b9605,calibrate pressure sensor at known points.,2,1,2
+6537ad83d0239fa3,increment is not atomic.,2,1,2
+6729f51340b41956,asynchronous stage composition,2,1,2
+6729f51340b41956,thencompose for dependent requests.,2,1,2
+688d9fb5eaee83ff,loading a plugin class.,2,1,2
+688d9fb5eaee83ff,runtime loading and linking,2,1,2
+6a805205ebce0115,tuned lc circuit.,2,1,2
+6ac445fa49566e52,automatic memory management versus pause and throughput costs.,2,1,2
+6be7089a2a0d3b43,efficient switching versus gate capacitance.,2,1,2
+6c4cb958f87941d8,calling get without checking.,2,1,2
+6c8895879e59983c,record components can reference mutable objects.,2,1,2
+71232fec39ef71d9,"a synchronous addressed serial bus using shared data and clock lines, typically with pull-up resistors.",2,1,2
+727967b1ff07e62e,uart is typically asynchronous serial communication; spi uses a shared clock and separate data signals.,2,1,2
+73ecb2216e1fe042,uses telemetry to understand system behavior.,2,1,2
+79267bbf709c547e,repeated operations have same intended effect.,2,1,2
+796e36e90c166809,final reference does not freeze its object.,2,1,2
+79a514d03b14b95c,raw types bypass type safety.,2,1,2
+7b75cea107d5f268,provides reference and return paths.,2,1,2
+7d0391e32f0f3264,transitive dependency conflicts.,2,1,2
+7dea808c2321688e,charge and discharge with time constant rc.,2,1,2
+7fbffcf84830b25f,change a method in a subclass,2,1,2
+7fbffcf84830b25f,providing a subclass implementation of an inherited instance method.,2,1,2
+810a4e47b9ebcc15,and gate for enable logic.,2,1,2
+813d94ceea40217f,arraylist uses a resizable array; linkedlist uses linked nodes and has slower indexed access.,2,1,2
+813d94ceea40217f,both are lists,2,1,2
+82825e46ea630dfb,retained references prevent reclamation.,2,1,2
+86c4c4af28859abf,use anti-alias filter and adequate sampling.,2,1,2
+86f5b755af3be3aa,assertequals in a test method.,2,1,2
+86f5b755af3be3aa,automated tests,2,1,2
+88dce4279146db87,low-side motor switch.,2,1,2
+89f95d9ee8c65bd3,large current loops radiate.,2,1,2
+8ae5a66d7622e61b,maps readings to reference values.,2,1,2
+8b466ee3a6fe20a2,"i listen carefully, ask clarifying questions and apply useful feedback to improve my work.",2,1,2
+8b9c5201cdb6af54,override both consistently.,2,1,2
+8d34ddf63e67ed91,database connectivity,2,1,2
+8d34ddf63e67ed91,preparedstatement for a query.,2,1,2
+8dee5cda0f50979d,long handlers delay other events.,2,1,2
+8f12cfc7c703e96b,choose resolution and settling specifications.,2,1,2
+91092cb34ca5c187,converts digital codes to analog output.,2,1,2
+92351b56c6dcdcdd,different loaders can create distinct type identities.,2,1,2
+93258e216ec25c0d,exceptions checked by the compiler,2,1,2
+93258e216ec25c0d,"exceptions that must be caught or declared, excluding unchecked runtimeexception and error subclasses.",2,1,2
+93db6c25dcd389bf,simplicity versus ripple and loss.,2,1,2
+95c8afb2bef6a475,a hash-based key-value collection that does not guarantee iteration order.,2,1,2
+95c8afb2bef6a475,stores keys and values,2,1,2
+97298602c0d72d93,provide objects to a class,2,1,2
+97298602c0d72d93,providing dependencies from outside a class rather than constructing them internally.,2,1,2
+97efd094a8e945b8,ignoring losses.,2,1,2
+9849e7ff5a3e9472,unwanted electromagnetic coupling affects circuits.,2,1,2
+995ffd79a2acaad4,efficiency versus noise and complexity.,2,1,2
+9b926594227d6e51,atomic database changes,2,1,2
+9b926594227d6e51,transfer funds between accounts.,2,1,2
+9bfd7e7f509e0ce5,it aligns with my skills and interests and offers opportunities to solve practical problems and grow professionally.,2,1,2
+9d7b651b71129888,unclosed connections exhaust resources.,2,1,2
+9f8eee0dd59343ff,noise reduction versus layout constraints.,2,1,2
+9fb0d71ef1275a40,state storage versus timing constraints.,2,1,2
+a07c23c837c06855,equal objects with unequal hashes break lookup.,2,1,2
+a1880fc957dfb8e0,timer interrupt for sampling.,2,1,2
+a2a08a88c0fcc91b,excessive gain causes instability.,2,1,2
+a2afc6377f69edb7,a high-gain differential amplifier commonly used with feedback.,2,1,2
+a7fde37551b61980,accuracy versus stability margins.,2,1,2
+a7ff01b90d6b97bd,isolate test state.,2,1,2
+a883d97aa174a33b,d flip-flop register.,2,1,2
+aa6ee4f309a2549c,ordered range queries.,2,1,2
+aa6ee4f309a2549c,sorted key storage,2,1,2
+ae7ce2bbbad4d5bb,an analog-to-digital converter converts analog signals into digital numerical values.,2,1,2
+b33f4918ea4c7c28,hardware precision versus limited counter range.,2,1,2
+b581dfdd9a3f7bf9,uses measured output to adjust input.,2,1,2
+b6ef77e3b73c8cb3,shared noisy return path.,2,1,2
+b762ade072dd5f9b,"an integrated chip containing a processor, memory and peripherals for embedded control.",2,1,2
+b8e4ac446df9c7f3,review configuration and security.,2,1,2
+bbfafdebfbfafbe9,meet timing and synchronize asynchronous inputs.,2,1,2
+bc2c5cea3de1aacf,verifies identity.,2,1,2
+bd186457e1383a27,manage loader boundaries.,2,1,2
+bd7b6c58f2361b87,use parameterized collections.,2,1,2
+bdc02066c6f4cc83,inspect dependency tree.,2,1,2
+bde72aae8bb82305,concurrency versus resource contention.,2,1,2
+be10f72a00a95bb2,copy mutable inputs and outputs.,2,1,2
+bf8052d8a43b3d69,produce a fraction of input voltage using resistors.,2,1,2
+c1cea8b47e312280,design controlled return paths.,2,1,2
+c2e74920de7a55eb,the algebraic sum of currents at a node is zero.,2,1,2
+c6cc093a14b1fa1c,explicit absence versus unnecessary wrapping.,2,1,2
+c83168e60f11f2a0,precision versus cost.,2,1,2
+c8c7cc7c4d950a19,simplicity versus output impedance.,2,1,2
+c93778b76a879965,a contract defining behavior that implementing classes provide; it can also contain default and static methods.,2,1,2
+c93778b76a879965,a list of methods,2,1,2
+c9b27fd8950d669b,a semiconductor device used for switching or amplification.,2,1,2
+cc545b4551088e32,fidelity versus data rate.,2,1,2
+cc784c946a1bda4e,rapid setup versus implicit behavior.,2,1,2
+cc7cc65b51236a5c,bridge rectifier.,2,1,2
+cca162c7c6a0d062,calculate transient response.,2,1,2
+ce1815afc49ff65d,setup or hold violation.,2,1,2
+cf7d653c8f5a7c43,use defensive copies.,2,1,2
+cfafa41f7409e86d,ignoring diode drops.,2,1,2
+d00878f79c4fcb8c,responsiveness versus concurrency complexity.,2,1,2
+d09548865f4604af,load changes output.,2,1,2
+d12cce71d3677f03,i aim to become a dependable professional with strong domain expertise and increasing responsibility.,2,1,2
+d440d3aba63d5ccc,checks changes collaboratively.,2,1,2
+d5ca12594a4ac3fb,lightweight visibility versus limited atomicity.,2,1,2
+d675bbafc24a2965,switching noise in sensor readings.,2,1,2
+d8343f895b5e0399,methods can behave differently,2,1,2
+d8343f895b5e0399,using a common interface or superclass reference with different implementations.,2,1,2
+d8562889d186b4f5,bundling state and behavior while controlling access to internal details.,2,1,2
+d8562889d186b4f5,put data in a class,2,1,2
+d8cb9405b1a0a2af,nonblocking composition versus complexity.,2,1,2
+da1bb531c02668b8,two equal resistors give half voltage unloaded.,2,1,2
+db59b78fd8f8e9a8,reuses solutions to overlapping subproblems.,2,1,2
+dba10ff852f1ab03,floating inputs cause unpredictable states.,2,1,2
+de69ec0f99691997,"describe a genuine setback, accept responsibility, explain what you learned and how you improved.",2,1,2
+df05d8e8af4fa46a,signal integrity versus board area.,2,1,2
+e007790398552c99,accuracy versus calibration effort.,2,1,2
+e105063904c7f29c,package applications with runtime dependencies.,2,1,2
+e17a06fe4f5ec001,periodic sensor acquisition.,2,1,2
+e28eb7dda5ef8bd4,analyze stability and tune controller.,2,1,2
+e516dc263f2f49fb,noise suppression versus cost and layout effort.,2,1,2
+e5adb80cc8540f56,submit a callable.,2,1,2
+e5adb80cc8540f56,worker pool task scheduling,2,1,2
+e67ed1ede742fbbe,a pipeline of operations,2,1,2
+e67ed1ede742fbbe,filter then map then collect.,2,1,2
+e702373d6a2ecff1,closed-loop motor speed.,2,1,2
+e757e0d40017b431,automatic memory reclamation,2,1,2
+e757e0d40017b431,short-lived request objects.,2,1,2
+e7ac325dfce80428,capacitor charging through resistor.,2,1,2
+e8de841609bef984,implements boolean operations.,2,1,2
+ea8b9973b60260fe,calculate clock and counter settings.,2,1,2
+ead5e741e53559c3,reduce loop area and filter appropriately.,2,1,2
+eae478065230946e,bound queues and shut down executors.,2,1,2
+eb8a62d40f54ebff,control feature exposure independently of deployment.,2,1,2
+efa1a7c84b564dda,supplies local transient current and reduces rail noise.,2,1,2
+f0be058c864834a5,assuming instantaneous voltage change.,2,1,2
+f112a584012ff656,pulse-width modulation varies duty cycle to control average delivered power or encode information.,2,1,2
+f3b6c796ea90ae0d,exceeding thermal limits.,2,1,2
+f40accc891489066,simplicity versus gate count.,2,1,2
+f42f3dacd5d24655,strings cannot change,2,1,2
+f42f3dacd5d24655,"their contents cannot change after creation, enabling safe sharing and stable hash values.",2,1,2
+f44769307f4c7164,check dissipation and ratings.,2,1,2
+f5aaeb99114e9e58,use multiple reference points and conditions.,2,1,2
+f66dcc673a5c9c66,long traces reduce effectiveness.,2,1,2
+f8efcf67f9729192,aliasing.,2,1,2
+f91a0f55b66ac014,count clock ticks for timing.,2,1,2
+f93afdfcbbceae92,ignoring offset and temperature drift.,2,1,2
+fb2cb66c8ba33836,stop repeated calls to failing dependencies.,2,1,2
+fba0301117e62abd,unbounded task queues can grow.,2,1,2
+fbe6f39663d62429,"explain a real situation, your responsibility, how you listened and resolved the disagreement, and the outcome.",2,1,2
+fe9652631370d7e3,include resistance and quality factor.,2,1,2
+ff20abe589adf283,generate a reference voltage.,2,1,2
+fffd5dae93a0ecff,a compiler toolkit,2,1,2
+fffd5dae93a0ecff,the java development kit includes tools for developing and running java programs.,2,1,2

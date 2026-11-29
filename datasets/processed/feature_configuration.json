@@ -1,0 +1,19 @@
+{
+    "embedding_model": "all-MiniLM-L6-v2",
+    "embedding_dimensions": 384,
+    "numerical_features": [
+        "Candidate_Word_Count",
+        "Reference_Word_Count",
+        "Candidate_Character_Count",
+        "Answer_Length_Ratio",
+        "Unique_Word_Ratio",
+        "Word_Overlap",
+        "Jaccard_Similarity",
+        "Question_Answer_Overlap",
+        "Keyword_Coverage",
+        "Semantic_Similarity",
+        "Question_Answer_Semantic_Similarity",
+        "Encoded_Difficulty"
+    ],
+    "tfidf_status": "Pending training-only fitting"
+}

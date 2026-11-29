@@ -1,0 +1,2 @@
+Number_of_Clusters,Training_Silhouette_Score,PCA_Explained_Variance,Original_Dimensions,Reduced_Dimensions
+3,0.5050883963271399,0.5245996118569232,21,2

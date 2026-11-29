@@ -1,0 +1,4 @@
+KNN_Label,Voting_Label,Score_Based_Label,Estimated_Score,Evaluation_Status,Review_Required,Feedback,Test
+Relevant,Relevant,Relevant,94.21,Needs Review,True,The evaluation is uncertain. Compare your answer with the reference answer and key concepts.,Test 1 - Correct Answer
+Irrelevant,Partially Relevant,Relevant,84.26,Needs Review,True,The evaluation is uncertain. Compare your answer with the reference answer and key concepts.,Test 2 - Incomplete Answer
+Partially Relevant,Partially Relevant,Partially Relevant,67.23,Consistent Prediction,False,The models agree on the evaluation. Review the reference answer for further improvement.,Test 3 - Incorrect Answer

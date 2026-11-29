@@ -1,0 +1,14 @@
+Validation_Check,Status
+Total records = 6300,PASS
+Total columns = 16,PASS
+Total job roles = 7,PASS
+Total questions = 700,PASS
+Unique response IDs,PASS
+No missing values,PASS
+No empty values,PASS
+No completely duplicate rows,PASS
+Valid score range,PASS
+Nine responses per question,PASS
+Balanced job roles,PASS
+Balanced classification labels,PASS
+Valid classification categories,PASS

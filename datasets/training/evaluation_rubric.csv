@@ -1,0 +1,7 @@
+Minimum_Score,Maximum_Score,Answer_Label,Evaluation_Criteria
+90,100,Relevant,Correct and comprehensive
+75,89,Relevant,Correct with minor omissions
+60,74,Partially Relevant,Mostly correct but incomplete
+35,59,Partially Relevant,Limited understanding or conceptual errors
+15,34,Irrelevant,Fundamentally incorrect or insufficient
+0,14,Irrelevant,Unrelated answer or no meaningful response

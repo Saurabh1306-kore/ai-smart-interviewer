@@ -1,0 +1,32 @@
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+BACKEND_DIR = PROJECT_ROOT / "backend"
+
+MODELS_DIR = PROJECT_ROOT / "ml" / "saved_models"
+
+DATASETS_DIR = PROJECT_ROOT / "datasets"
+
+PROCESSED_DIR = DATASETS_DIR / "processed"
+
+QUESTION_BANK_PATH = (
+    PROCESSED_DIR / "cleaned_question_bank.csv"
+)
+
+MODEL_CONFIG_PATH = (
+    MODELS_DIR / "model_configuration.json"
+)
+
+DATABASE_PATH = BACKEND_DIR / "database" / "interviewer.db"
+
+DATABASE_URL = f"sqlite:///{DATABASE_PATH.as_posix()}"
+
+APP_NAME = "AI Smart Interviewer"
+
+APP_VERSION = "1.0.0"
+
+ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173"
+]

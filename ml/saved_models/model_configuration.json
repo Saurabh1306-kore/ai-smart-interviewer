@@ -1,0 +1,75 @@
+{
+    "project_name": "AI Smart Interviewer",
+    "best_classifier": "KNN",
+    "numerical_features": [
+        "Candidate_Word_Count",
+        "Reference_Word_Count",
+        "Candidate_Character_Count",
+        "Answer_Length_Ratio",
+        "Unique_Word_Ratio",
+        "Word_Overlap",
+        "Jaccard_Similarity",
+        "Question_Answer_Overlap",
+        "Keyword_Coverage",
+        "Semantic_Similarity",
+        "Question_Answer_Semantic_Similarity",
+        "Encoded_Difficulty",
+        "TFIDF_Similarity",
+        "Question_Answer_TFIDF"
+    ],
+    "input_features": [
+        "Candidate_Word_Count",
+        "Reference_Word_Count",
+        "Candidate_Character_Count",
+        "Answer_Length_Ratio",
+        "Unique_Word_Ratio",
+        "Word_Overlap",
+        "Jaccard_Similarity",
+        "Question_Answer_Overlap",
+        "Keyword_Coverage",
+        "Semantic_Similarity",
+        "Question_Answer_Semantic_Similarity",
+        "Encoded_Difficulty",
+        "TFIDF_Similarity",
+        "Question_Answer_TFIDF",
+        "Job_Role"
+    ],
+    "embedding_model": "all-MiniLM-L6-v2",
+    "label_mapping": {
+        "0": "Irrelevant",
+        "1": "Partially Relevant",
+        "2": "Relevant"
+    },
+    "difficulty_mapping": {
+        "Beginner": 0,
+        "Intermediate": 1,
+        "Advanced": 2
+    },
+    "classifier_test_metrics": {
+        "Model": "KNN",
+        "Accuracy": 0.8758099352051836,
+        "Precision": 0.8786901609753043,
+        "Recall": 0.8772498881258546,
+        "F1_Score": 0.8778900916729903
+    },
+    "regression_metrics": {
+        "Model": "Multiple Linear Regression",
+        "MAE": 14.77356315955571,
+        "MSE": 353.29550382730827,
+        "RMSE": 18.796156623823613,
+        "R2_Score": 0.669950833667134
+    },
+    "clustering_metrics": {
+        "Number_of_Clusters": 3,
+        "Training_Silhouette_Score": 0.5050883963271399,
+        "PCA_Explained_Variance": 0.5245996118569232,
+        "Original_Dimensions": 21,
+        "Reduced_Dimensions": 2
+    },
+    "training_records": 4222,
+    "validation_records": 913,
+    "testing_records": 926,
+    "dataset_type": "Synthetic",
+    "human_validation": "Pending",
+    "clustering_scope": "Individual responses"
+}

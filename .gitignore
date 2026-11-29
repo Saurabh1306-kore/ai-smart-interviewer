@@ -1,0 +1,61 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Node.js dependencies and build output
+node_modules/
+dist/
+.vite/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Private interview database
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Temporary project backups
+/backups/
+/phase*_backup_*/
+/phase*_source.txt
+/phase*_metrics.txt
+/phase*_upgrade.py
+/requirements_backup.txt
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large intermediate embeddings
+sentence_embeddings.npz
+
+# Private human review data
+human_validation_sample*.csv

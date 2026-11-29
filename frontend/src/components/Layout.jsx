@@ -1,0 +1,157 @@
+import { useEffect, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
+import { BarChart3, Brain, History, Home, Mic } from "lucide-react";
+import { Icon } from "./ui";
+
+const NAV = [
+    { to: "/", label: "Home", Glyph: Home, end: true },
+    { to: "/setup", label: "Start Interview", Glyph: Mic },
+    { to: "/dashboard", label: "Dashboard", Glyph: BarChart3 },
+    { to: "/history", label: "History", Glyph: History },
+    { to: "/models", label: "ML Models", Glyph: Brain }
+];
+
+function readStored(key, fallback) {
+    try {
+        return window.localStorage.getItem(key) ?? fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function writeStored(key, value) {
+    try {
+        window.localStorage.setItem(key, value);
+    } catch {
+        /* storage can be unavailable; the preference simply is not saved */
+    }
+}
+
+export default function Layout({ children }) {
+    const location = useLocation();
+    const [collapsed, setCollapsed] = useState(() => readStored("aisi_sidebar", "open") === "collapsed");
+    const [mobileOpen, setMobileOpen] = useState(false);
+    const [theme, setTheme] = useState(() =>
+        document.documentElement.dataset.theme === "light" ? "light" : "dark"
+    );
+
+    useEffect(() => {
+        document.documentElement.dataset.theme = theme;
+        writeStored("aisi_theme", theme);
+    }, [theme]);
+
+    useEffect(() => {
+        writeStored("aisi_sidebar", collapsed ? "collapsed" : "open");
+    }, [collapsed]);
+
+    // Close the mobile drawer and return to the top when the page changes.
+    useEffect(() => {
+        setMobileOpen(false);
+        window.scrollTo(0, 0);
+    }, [location.pathname]);
+
+    useEffect(() => {
+        if (!mobileOpen) return undefined;
+        const onKey = e => { if (e.key === "Escape") setMobileOpen(false); };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, [mobileOpen]);
+
+    const toggleTheme = () => setTheme(t => (t === "dark" ? "light" : "dark"));
+
+    return (
+        <div className={`app-shell ${collapsed ? "is-collapsed" : ""}`}>
+            <a className="skip-link" href="#main">Skip to content</a>
+
+            <header className="mobile-bar">
+                <button
+                    type="button"
+                    className="icon-btn"
+                    onClick={() => setMobileOpen(true)}
+                    aria-label="Open navigation"
+                    aria-expanded={mobileOpen}
+                >
+                    <Icon name="menu" size={20} />
+                </button>
+                <span className="mobile-brand">
+                    <span className="logo-mark sm"><Brain size={18} /></span>
+                    AI Smart Interviewer
+                </span>
+                <button
+                    type="button"
+                    className="icon-btn"
+                    onClick={toggleTheme}
+                    aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+                >
+                    <Icon name={theme === "dark" ? "sun" : "moon"} size={19} />
+                </button>
+            </header>
+
+            {mobileOpen && (
+                <div
+                    className="scrim"
+                    onClick={() => setMobileOpen(false)}
+                    aria-hidden="true"
+                />
+            )}
+
+            <aside className={`sidebar ${mobileOpen ? "is-open" : ""}`} aria-label="Primary">
+                <div className="sidebar-top">
+                    <NavLink to="/" className="brand" aria-label="AI Smart Interviewer home">
+                        <span className="logo-mark"><Brain size={22} /></span>
+                        <span className="brand-text">
+                            <strong>AI Smart Interviewer</strong>
+                            <small>Career preparation platform</small>
+                        </span>
+                    </NavLink>
+                    <button
+                        type="button"
+                        className="icon-btn sidebar-close"
+                        onClick={() => setMobileOpen(false)}
+                        aria-label="Close navigation"
+                    >
+                        <Icon name="x" size={18} />
+                    </button>
+                </div>
+
+                <nav className="nav">
+                    {NAV.map(({ to, label, Glyph, end }) => (
+                        <NavLink key={to} to={to} end={end} className="nav-link" data-tip={label}>
+                            <Glyph size={20} />
+                            <span className="nav-label">{label}</span>
+                        </NavLink>
+                    ))}
+                </nav>
+
+                <div className="sidebar-bottom">
+                    <button
+                        type="button"
+                        className="nav-link nav-action"
+                        onClick={toggleTheme}
+                        data-tip={theme === "dark" ? "Light theme" : "Dark theme"}
+                    >
+                        <Icon name={theme === "dark" ? "sun" : "moon"} size={20} />
+                        <span className="nav-label">{theme === "dark" ? "Light theme" : "Dark theme"}</span>
+                    </button>
+                    <button
+                        type="button"
+                        className="nav-link nav-action collapse-toggle"
+                        onClick={() => setCollapsed(c => !c)}
+                        aria-pressed={collapsed}
+                        data-tip={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+                    >
+                        <Icon name={collapsed ? "right" : "left"} size={20} />
+                        <span className="nav-label">Collapse sidebar</span>
+                    </button>
+                    <p className="sidebar-footnote">
+                        AI-Powered Adaptive Mock Interview and Personalized Feedback System
+                    </p>
+                </div>
+            </aside>
+
+            <main className="main" id="main">
+                <div className="main-inner">{children}</div>
+            </main>
+        </div>
+    );
+}

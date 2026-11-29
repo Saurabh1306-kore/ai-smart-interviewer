@@ -1,0 +1,369 @@
+import { lazy, Suspense, useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { ArrowRight, Flag, Send, Volume2 } from "lucide-react";
+import VoiceInput from "../components/VoiceInput";
+import { speakQuestion, stopSpeaking } from "../services/speech";
+import { finishInterview, getSession, submitAnswer } from "../services/api";
+import {
+    Alert, Badge, Icon, MeterBar, ScoreRing, Skeleton,
+    clampPercent, errorMessage, labelTone
+} from "../components/ui";
+
+// The MediaPipe runtime is only downloaded when a Voice + Camera interview is open.
+const CameraMonitor = lazy(() => import("../components/CameraMonitor"));
+
+const SIMILARITY_FIELDS = [
+    ["semantic_similarity", "Semantic similarity"],
+    ["tfidf_similarity", "TF-IDF similarity"],
+    ["cosine_similarity", "Cosine similarity"]
+];
+
+function similarityValue(raw) {
+    const n = Number(raw);
+    if (!Number.isFinite(n)) return null;
+    return n <= 1 ? n * 100 : n;
+}
+
+function clock(totalSeconds) {
+    return `${String(Math.floor(totalSeconds / 60)).padStart(2, "0")}:${String(totalSeconds % 60).padStart(2, "0")}`;
+}
+
+export default function LiveInterview() {
+
+    const { id } = useParams();
+    const navigate = useNavigate();
+
+    const [session, setSession] = useState(null);
+    const [question, setQuestion] = useState(null);
+    const [answer, setAnswer] = useState("");
+    const [feedback, setFeedback] = useState(null);
+    const [remaining, setRemaining] = useState(null);
+    const [clockOffset, setClockOffset] = useState(0);
+    const [busy, setBusy] = useState(false);
+    const [evaluating, setEvaluating] = useState(false);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        getSession(id)
+            .then(data => {
+                setSession(data.session);
+                setClockOffset(Date.parse(data.session.server_now) - Date.now());
+                setQuestion(data.question);
+
+                if (data.session.status === "Completed") {
+                    navigate(`/results/${id}`, { replace: true });
+                }
+            })
+            .catch(e => setError(errorMessage(e)));
+    }, [id, navigate]);
+
+    useEffect(() => {
+        if (!session?.deadline_at || session.status !== "In Progress") return;
+        const tick = () => setRemaining(Math.max(0, Math.ceil(
+            (Date.parse(session.deadline_at) - Date.now() - clockOffset) / 1000
+        )));
+        tick();
+        const timer = setInterval(tick, 250);
+        return () => clearInterval(timer);
+    }, [session?.deadline_at, session?.status, clockOffset]);
+
+    useEffect(() => {
+        if (remaining !== 0 || busy || session?.status !== "In Progress") return;
+        let active = true;
+        const check = () => getSession(id).then(data => {
+            if (!active) return;
+            if (data.session.status === "Completed") navigate(`/results/${id}`, { replace: true });
+        }).catch(e => { if (active) setError(errorMessage(e)); });
+        check();
+        const timer = setInterval(check, 2000);
+        return () => { active = false; clearInterval(timer); };
+    }, [remaining, busy, session?.status, id, navigate]);
+
+    // Automatically read each new question in Voice mode.
+    useEffect(() => {
+        if (
+            session &&
+            question &&
+            !feedback &&
+            session.interview_mode !== "Text"
+        ) {
+            speakQuestion(question.Question);
+        }
+
+        return () => stopSpeaking();
+
+    }, [question, feedback, session?.interview_mode]);
+
+    async function handleSubmit() {
+
+        if (!answer.trim() || !question || busy || remaining === 0) return;
+
+        setBusy(true);
+        setEvaluating(true);
+        setError("");
+
+        try {
+            const result = await submitAnswer(id, {
+                question_id: question.Question_ID,
+                candidate_answer: answer
+            });
+
+            setSession(result.session);
+            setFeedback(result);
+            setQuestion(result.next_question);
+            setAnswer("");
+
+        } catch (e) {
+            setError(errorMessage(e));
+        } finally {
+            setBusy(false);
+            setEvaluating(false);
+        }
+    }
+
+    async function handleFinish() {
+
+        if (!window.confirm("Finish this interview?")) return;
+
+        setBusy(true);
+
+        try {
+            await finishInterview(id);
+            navigate(`/results/${id}`);
+        } catch (e) {
+            setError(errorMessage(e));
+        } finally {
+            setBusy(false);
+        }
+    }
+
+    if (!session) {
+        return error
+            ? <Alert tone="error" title="Could not load the interview">{error}</Alert>
+            : (
+                <div className="page-skeleton" role="status" aria-label="Loading interview">
+                    <Skeleton height={34} width="45%" />
+                    <Skeleton height={10} />
+                    <div className="card skeleton-card"><Skeleton height={22} width="70%" /><Skeleton height={200} /></div>
+                </div>
+            );
+    }
+
+    const progress = session.total_questions
+        ? Math.min(100, session.answered_questions / session.total_questions * 100)
+        : 0;
+
+    const inProgress = session.status === "In Progress";
+    const showCamera = session.interview_mode === "Voice + Camera" && inProgress;
+    const lowTime = remaining !== null && remaining <= 60;
+    const evaluation = feedback?.evaluation;
+    const words = answer.trim().split(/\s+/).filter(Boolean).length;
+
+    return (
+        <>
+            <header className="live-head">
+                <div className="live-head-info">
+                    <h1>{session.job_role}</h1>
+                    <div className="live-meta">
+                        <span>{session.candidate_name}</span>
+                        <Badge tone="brand">{session.interview_mode}</Badge>
+                        {question?.Difficulty && <Badge tone="info">{question.Difficulty}</Badge>}
+                    </div>
+                </div>
+
+                <div className="live-head-actions">
+                    {session.deadline_at && inProgress && (
+                        <div className={`timer ${lowTime ? "low" : ""}`} role="timer" aria-label="Time remaining">
+                            <Icon name="clock" size={18} />
+                            <strong>{remaining === null ? "--:--" : clock(remaining)}</strong>
+                        </div>
+                    )}
+                    <button
+                        className="btn danger"
+                        onClick={handleFinish}
+                        disabled={busy}
+                    >
+                        <Flag size={17} /> Finish interview
+                    </button>
+                </div>
+            </header>
+
+            <div className="progress-card">
+                <div className="progress-head">
+                    <span>Interview progress</span>
+                    <strong>
+                        {session.answered_questions}{session.duration_minutes ? " answered" : ` / ${session.total_questions}`}
+                    </strong>
+                </div>
+                <MeterBar value={progress} />
+                {session.deadline_at && inProgress && (
+                    <p className="muted small-text">
+                        {remaining === 0
+                            ? "Time expired. Finalizing interview..."
+                            : "The interview ends automatically when time runs out."}
+                    </p>
+                )}
+            </div>
+
+            {error && <Alert tone="error" title="Something went wrong">{error}</Alert>}
+
+            <div className={`live-workspace ${showCamera ? "with-camera" : ""}`}>
+                <div className="live-main">
+                    {feedback ? (
+                        <section className="panel feedback-panel" aria-live="polite">
+                            <div className="feedback-top">
+                                <ScoreRing
+                                    value={evaluation.predicted_score}
+                                    display={evaluation.predicted_score}
+                                    caption="out of 100"
+                                />
+                                <div className="feedback-summary">
+                                    <h2>Answer {session.answered_questions} evaluated</h2>
+                                    <div className="feedback-badges">
+                                        <Badge tone={labelTone(evaluation.predicted_label)}>
+                                            {evaluation.predicted_label}
+                                        </Badge>
+                                        {evaluation.review_required && <Badge tone="warn">Needs review</Badge>}
+                                    </div>
+                                    <div className="metric-stack">
+                                        <MeterBar
+                                            label="Keyword coverage"
+                                            trailing={`${evaluation.keyword_coverage}%`}
+                                            value={clampPercent(evaluation.keyword_coverage)}
+                                            tone="cyan"
+                                        />
+                                        {SIMILARITY_FIELDS.map(([key, label]) => {
+                                            const value = similarityValue(evaluation[key]);
+                                            return value === null ? null : (
+                                                <MeterBar
+                                                    key={key}
+                                                    label={label}
+                                                    trailing={`${value.toFixed(1)}%`}
+                                                    value={value}
+                                                    tone="violet"
+                                                />
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            </div>
+
+                            {evaluation.review_required && (
+                                <Alert tone="warn" title="This evaluation is uncertain">
+                                    Review the reference answer before relying on this score.
+                                </Alert>
+                            )}
+
+                            <div className="feedback-columns">
+                                <div className="subpanel">
+                                    <h3>Reference answer</h3>
+                                    <p>{feedback.reference_answer}</p>
+                                </div>
+                                <div className="subpanel">
+                                    <h3>Personalized feedback</h3>
+                                    <ul className="tidy-list">
+                                        {feedback.personalized_feedback.suggestions
+                                            .map((text, i) => (
+                                                <li key={i}>{text}</li>
+                                            ))}
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <button className="btn btn-lg"
+                                onClick={() => {
+                                    if (session.status === "Completed") {
+                                        navigate(`/results/${id}`);
+                                    } else {
+                                        setFeedback(null);
+                                    }
+                                }}
+                            >
+                                {session.status === "Completed"
+                                    ? "View final results"
+                                    : "Next question"}
+                                <ArrowRight size={18} />
+                            </button>
+                        </section>
+                    ) : question && (
+                        <section className="panel question-panel">
+                            <div className="question-top">
+                                <span className="q-number">Question {session.answered_questions + 1}</span>
+                                <div className="chip-wrap">
+                                    <Badge tone="info">{question.Difficulty}</Badge>
+                                    <Badge>{question.Topic}</Badge>
+                                </div>
+                            </div>
+
+                            <h2 className="question-text">{question.Question}</h2>
+
+                            <button
+                                type="button"
+                                className="btn secondary btn-sm"
+                                disabled={busy}
+                                onClick={() => speakQuestion(question.Question)}
+                            >
+                                <Volume2 size={17} />
+                                Read question
+                            </button>
+
+                            {session.interview_mode !== "Text" && (
+                                <VoiceInput
+                                    onTranscript={setAnswer}
+                                    disabled={busy}
+                                />
+                            )}
+
+                            <div className="editor">
+                                <label htmlFor="answer" className="editor-label">Your answer</label>
+                                <textarea
+                                    id="answer"
+                                    rows={10}
+                                    maxLength={10000}
+                                    placeholder="Type your answer here..."
+                                    value={answer}
+                                    disabled={busy}
+                                    onChange={e => setAnswer(e.target.value)}
+                                />
+                                <div className="editor-foot">
+                                    <span className="muted">{words} words</span>
+                                    <button
+                                        className="btn btn-lg"
+                                        disabled={busy || !answer.trim() || remaining === 0}
+                                        onClick={handleSubmit}
+                                    >
+                                        {evaluating
+                                            ? <span className="spinner" aria-hidden="true" />
+                                            : <Send size={18} />}
+                                        {busy ? "Evaluating answer..." : "Submit answer"}
+                                    </button>
+                                </div>
+                            </div>
+
+                            {evaluating && (
+                                <div className="evaluating" role="status">
+                                    <span className="eval-dots" aria-hidden="true"><i /><i /><i /></span>
+                                    <strong>Evaluating your answer</strong>
+                                    <span className="muted">The first evaluation can take longer while models load.</span>
+                                </div>
+                            )}
+                        </section>
+                    )}
+                </div>
+
+                {showCamera && (
+                    <aside className="live-side">
+                        <Suspense fallback={
+                            <div className="card skeleton-card" role="status" aria-label="Loading camera tools">
+                                <Skeleton height={18} width="50%" />
+                                <Skeleton height={180} />
+                            </div>
+                        }>
+                            <CameraMonitor />
+                        </Suspense>
+                    </aside>
+                )}
+            </div>
+        </>
+    );
+}

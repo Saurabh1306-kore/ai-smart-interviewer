@@ -1,6 +1,6 @@
-
 import { useEffect, useRef, useState } from "react";
 import { Mic, MicOff } from "lucide-react";
+import { Alert } from "./ui";
 
 export default function VoiceInput({
     onTranscript,
@@ -88,50 +88,50 @@ export default function VoiceInput({
 
     if (!SpeechRecognition) {
         return (
-            <p className="warning">
-                Speech recognition is unavailable.
-                Try Google Chrome or type your answer.
-            </p>
+            <Alert tone="warn" title="Speech recognition is unavailable">
+                Try Google Chrome or type your answer in the box below.
+            </Alert>
         );
     }
 
     return (
-        <div className="voice-panel">
+        <div className={`voice-panel ${listening ? "is-live" : ""}`}>
+            <button
+                type="button"
+                className={`mic-btn ${listening ? "live" : ""}`}
+                disabled={disabled}
+                onClick={toggleMicrophone}
+                aria-pressed={listening}
+                aria-label={listening ? "Stop recording" : "Start speaking"}
+            >
+                {listening ? <MicOff size={24} /> : <Mic size={24} />}
+            </button>
 
-            <div className="actions">
-                <button
-                    type="button"
-                    className={
-                        listening ? "btn danger" : "btn"
-                    }
-                    disabled={disabled}
-                    onClick={toggleMicrophone}
-                >
+            <div className="voice-meta">
+                <strong>{listening ? "Listening" : "Microphone inactive"}</strong>
+                <span>
                     {listening
-                        ? <MicOff size={18} />
-                        : <Mic size={18} />}
-
-                    {listening
-                        ? "Stop Recording"
-                        : "Start Speaking"}
-                </button>
-
-                <span className="muted">
-                    {listening
-                        ? "Listening..."
-                        : "Microphone inactive"}
+                        ? "Speak your answer. Select the button again to stop."
+                        : "Select the microphone and start speaking."}
                 </span>
+                <small className="muted">
+                    Review your transcription before submitting.
+                    Starting again replaces the previous transcript.
+                </small>
             </div>
 
-            {error && (
-                <p className="warning">{error}</p>
+            {listening && (
+                <span className="live-badge">
+                    <i aria-hidden="true" />
+                    Mic on
+                </span>
             )}
 
-            <small className="muted">
-                Review your transcription before submitting.
-                Starting again replaces the previous transcript.
-            </small>
-
+            {error && (
+                <div className="voice-error">
+                    <Alert tone="warn">{error}</Alert>
+                </div>
+            )}
         </div>
     );
 }

@@ -26,6 +26,7 @@ export default function InterviewSetup() {
         new URLSearchParams(window.location.search)
             .get("role") || "Python Developer";
 
+    const [experience, setExperience] = useState("practice");
     const [availableRoles, setRoles] = useState([]);
     const [topics, setTopics] = useState([]);
     const [topicsLoading, setTopicsLoading] = useState(true);
@@ -37,7 +38,7 @@ export default function InterviewSetup() {
         candidate_name: "",
         job_role: initialRole,
         difficulty: "Beginner",
-        topic: "",
+        topic: new URLSearchParams(window.location.search).get("topic") || "",
         interview_mode: "Text",
         total_questions: 5,
         duration_minutes: 0,
@@ -64,7 +65,10 @@ export default function InterviewSetup() {
 
         getTopics(form.job_role)
             .then(data => {
-                if (active) setTopics(data.topics);
+                if (active) {
+                    setTopics(data.topics);
+                    setForm(p => ({...p, topic: data.topics.includes(p.topic) ? p.topic : ""}));
+                }
             })
             .catch(e => {
                 if (active) setError(errorMessage(e));
@@ -99,9 +103,7 @@ export default function InterviewSetup() {
                 duration_minutes: Number(form.duration_minutes) || null
             });
 
-            navigate(
-                `/interview/${result.session.session_id}`
-            );
+            navigate(`/interview/${result.session.session_id}?experience=${experience}`);
 
         } catch (e) {
             setError(errorMessage(e));
@@ -215,6 +217,10 @@ export default function InterviewSetup() {
                     </section>
 
                     <section className="panel">
+                        <h2 className="panel-title">Interview experience</h2>
+                        <div className="choice-grid">
+                            {[['practice','Practice','Immediate coaching after each answer'],['realistic','Realistic','Feedback only at the end']].map(([value,label,description]) => <button key={value} type="button" className={`choice ${experience === value ? 'selected' : ''}`} aria-pressed={experience === value} onClick={() => setExperience(value)}><strong>{label}</strong><small>{description}</small></button>)}
+                        </div>
                         <h2 className="panel-title">Interview mode</h2>
                         <div className="choice-grid three" role="radiogroup" aria-label="Interview mode">
                             {MODES.map(({ value, Glyph, text }) => (
@@ -326,7 +332,7 @@ export default function InterviewSetup() {
                             <div><dt>Role</dt><dd>{form.job_role}</dd></div>
                             <div><dt>Difficulty</dt><dd>{form.difficulty}</dd></div>
                             <div><dt>Topic</dt><dd>{form.topic || "All topics"}</dd></div>
-                            <div><dt>Mode</dt><dd>{form.interview_mode}</dd></div>
+                            <div><dt>Experience</dt><dd>{experience}</dd></div><div><dt>Mode</dt><dd>{form.interview_mode}</dd></div>
                             <div><dt>Format</dt><dd>{formatLabel}</dd></div>
                             <div><dt>Adaptive</dt><dd>{form.adaptive_enabled ? "On" : "Off"}</dd></div>
                         </dl>

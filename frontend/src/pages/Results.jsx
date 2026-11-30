@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import CoachingPanel, { EvaluationExplanation } from "../components/CoachingPanel";
 import { Link, useParams } from "react-router-dom";
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { AlertTriangle, Play } from "lucide-react";
@@ -153,6 +154,7 @@ export default function ResultsPage() {
                 </section>
             </div>
 
+            <CoachingPanel key={id} data={data} />
             <section className="section tight">
                 <div className="section-head">
                     <h2>Detailed answer review</h2>
@@ -207,6 +209,7 @@ export default function ResultsPage() {
                                         <MeterBar label="Keyword coverage" trailing={`${coverage}%`} value={Number(coverage)} tone="cyan" />
                                     )}
 
+                                    <EvaluationExplanation item={item} />
                                     {(matched.length > 0 || missing.length > 0) && (
                                         <div className="keywords">
                                             {matched.length > 0 && (

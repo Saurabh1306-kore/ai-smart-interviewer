@@ -1,5 +1,6 @@
 
 import { useEffect, useRef, useState } from "react";
+import "./communication.css";
 
 import {
     FaceLandmarker,
@@ -17,6 +18,8 @@ import {
 export default function CameraMonitor() {
 
     const videoRef = useRef(null);
+    const counts = useRef({total:0, visible:0, aligned:0, movement:0, previous:null});
+    const [observations, setObservations] = useState(null);
     const streamRef = useRef(null);
     const modelRef = useRef(null);
     const animationRef = useRef(null);
@@ -61,6 +64,8 @@ export default function CameraMonitor() {
 
         releaseResources();
 
+        const c = counts.current;
+        if(c.total) setObservations({total:c.total,visible:c.visible,aligned:c.aligned,movement:c.movement});
         setActive(false);
         setLoading(false);
 
@@ -112,6 +117,10 @@ export default function CameraMonitor() {
 
         const forehead = landmarks[10];
         const chin = landmarks[152];
+        const eyeA = landmarks[33], eyeB = landmarks[263];
+        const video = videoRef.current;
+        const tilt = Math.atan2(Math.abs(eyeB.y-eyeA.y)*(video?.videoHeight || 480), Math.abs(eyeB.x-eyeA.x)*(video?.videoWidth || 640))*180/Math.PI;
+        if (tilt > 15) return {message:"Try leveling your head",level:"warning"};
 
         const centerX =
             (leftCheek.x + rightCheek.x) / 2;
@@ -232,6 +241,17 @@ export default function CameraMonitor() {
                     );
 
                     const nextStatus = analyzeFace(result);
+                    const c = counts.current;
+                    const faces = result.faceLandmarks || [];
+                    c.total++;
+                    if (faces.length === 1) {
+                        c.visible++;
+                        if (nextStatus.level === "success") c.aligned++;
+                        const nose = faces[0][1];
+                        if (c.previous && Math.hypot(nose.x-c.previous.x,nose.y-c.previous.y) > 0.035) c.movement++;
+                        c.previous = {x:nose.x,y:nose.y};
+                    } else c.previous = null;
+                    if (c.total === 1 || c.total % 6 === 0) setObservations({total:c.total,visible:c.visible,aligned:c.aligned,movement:c.movement});
 
                     setStatus(previous =>
                         previous.message === nextStatus.message
@@ -268,6 +288,8 @@ export default function CameraMonitor() {
         if (loading || active) return;
 
         setLoading(true);
+        counts.current = {total:0,visible:0,aligned:0,movement:0,previous:null};
+        setObservations(null);
         setError("");
 
         const generation = ++generationRef.current;
@@ -423,6 +445,7 @@ export default function CameraMonitor() {
 
             </div>
 
+            {observations && <div className="communication-stats"><strong>Camera practice observations</strong><div className="communication-grid"><span>Single face visible <b>{Math.round(100*observations.visible/observations.total)}%</b></span><span>Position aligned <b>{Math.round(100*observations.aligned/observations.total)}%</b></span><span>Movement events <b>{observations.movement}</b></span><span>Sampled frames <b>{observations.total}</b></span></div><small className="muted">Approximate sampled-frame observations, not time percentages. Movement is a change in nose position between samples, not a measure of confidence. Lighting and camera angle affect results.</small></div>}
             {error && (
                 <p className="error">{error}</p>
             )}

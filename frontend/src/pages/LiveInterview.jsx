@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { ArrowRight, Flag, Send, Volume2 } from "lucide-react";
 import VoiceInput from "../components/VoiceInput";
-import { speakQuestion, stopSpeaking } from "../services/speech";
+import AIInterviewer from "../components/AIInterviewer";
 import { finishInterview, getSession, submitAnswer } from "../services/api";
 import {
     Alert, Badge, Icon, MeterBar, ScoreRing, Skeleton,
@@ -33,6 +33,8 @@ export default function LiveInterview() {
     const { id } = useParams();
     const navigate = useNavigate();
 
+    const experience = new URLSearchParams(window.location.search).get("experience") === "realistic" ? "realistic" : "practice";
+    const [speaking, setSpeaking] = useState(false);
     const [session, setSession] = useState(null);
     const [question, setQuestion] = useState(null);
     const [answer, setAnswer] = useState("");
@@ -79,26 +81,14 @@ export default function LiveInterview() {
         return () => { active = false; clearInterval(timer); };
     }, [remaining, busy, session?.status, id, navigate]);
 
-    // Automatically read each new question in Voice mode.
-    useEffect(() => {
-        if (
-            session &&
-            question &&
-            !feedback &&
-            session.interview_mode !== "Text"
-        ) {
-            speakQuestion(question.Question);
-        }
 
-        return () => stopSpeaking();
-
-    }, [question, feedback, session?.interview_mode]);
 
     async function handleSubmit() {
 
         if (!answer.trim() || !question || busy || remaining === 0) return;
 
         setBusy(true);
+        window.speechSynthesis?.cancel();
         setEvaluating(true);
         setError("");
 
@@ -109,7 +99,10 @@ export default function LiveInterview() {
             });
 
             setSession(result.session);
-            setFeedback(result);
+            if (experience === "realistic") {
+                setFeedback(null);
+                if (result.session.status === "Completed") navigate(`/results/${id}`);
+            } else setFeedback(result);
             setQuestion(result.next_question);
             setAnswer("");
 
@@ -166,7 +159,7 @@ export default function LiveInterview() {
                     <h1>{session.job_role}</h1>
                     <div className="live-meta">
                         <span>{session.candidate_name}</span>
-                        <Badge tone="brand">{session.interview_mode}</Badge>
+                        <Badge tone="brand">{session.interview_mode}</Badge><Badge>{experience === "realistic" ? "Realistic" : "Practice"}</Badge>
                         {question?.Difficulty && <Badge tone="info">{question.Difficulty}</Badge>}
                     </div>
                 </div>
@@ -297,20 +290,12 @@ export default function LiveInterview() {
 
                             <h2 className="question-text">{question.Question}</h2>
 
-                            <button
-                                type="button"
-                                className="btn secondary btn-sm"
-                                disabled={busy}
-                                onClick={() => speakQuestion(question.Question)}
-                            >
-                                <Volume2 size={17} />
-                                Read question
-                            </button>
+                            <AIInterviewer key={question.Question_ID} question={question.Question} auto={session.interview_mode !== "Text"} disabled={busy || remaining === 0} onSpeaking={setSpeaking} />
 
                             {session.interview_mode !== "Text" && (
                                 <VoiceInput
                                     onTranscript={setAnswer}
-                                    disabled={busy}
+                                    disabled={busy || speaking || remaining === 0}
                                 />
                             )}
 

@@ -1,12 +1,25 @@
 import { useEffect, useRef, useState } from "react";
 import { Mic, MicOff } from "lucide-react";
 import { Alert } from "./ui";
+import "./communication.css";
 
 export default function VoiceInput({
     onTranscript,
     disabled = false
 }) {
     const recognitionRef = useRef(null);
+    const started = useRef(null);
+    const transcriptRef = useRef("");
+    const [stats, setStats] = useState(null);
+    function finishStats() {
+        if (started.current === null) return;
+        const seconds = (performance.now() - started.current) / 1000;
+        started.current = null;
+        const text = transcriptRef.current;
+        const words = text.match(/\b[\w]+(?:['’-][\w]+)*\b/g) || [];
+        const fillers = text.match(/\b(?:um+|uh+|erm+|ah+|hmm+)\b/gi) || [];
+        setStats({seconds, words: words.length, fillers: fillers.length, pace: seconds >= 3 && words.length ? Math.round(words.length * 60 / seconds) : null});
+    }
     const callbackRef = useRef(onTranscript);
 
     const [listening, setListening] = useState(false);
@@ -31,6 +44,9 @@ export default function VoiceInput({
 
         recognition.onstart = () => {
             setListening(true);
+            started.current = performance.now();
+            transcriptRef.current = "";
+            setStats(null);
             setError("");
         };
 
@@ -42,15 +58,18 @@ export default function VoiceInput({
                     event.results[i][0].transcript + " ";
             }
 
+            transcriptRef.current = transcript.trim();
             callbackRef.current(transcript.trim());
         };
 
         recognition.onerror = event => {
+            finishStats();
             setError("Microphone error: " + event.error);
             setListening(false);
         };
 
         recognition.onend = () => {
+            finishStats();
             setListening(false);
         };
 
@@ -127,6 +146,7 @@ export default function VoiceInput({
                 </span>
             )}
 
+            {stats && <div className="communication-stats"><strong>Speech practice observations</strong><div className="communication-grid"><span>Mic duration <b>{stats.seconds.toFixed(1)} s</b></span><span>Recognized words <b>{stats.words}</b></span><span>Approx. pace <b>{stats.pace === null ? "N/A" : `${stats.pace} WPM`}</b></span><span>Detected fillers <b>{stats.fillers}</b></span></div><small className="muted">Based on the latest recognition attempt, including pauses. Recognition may omit fillers. {stats.fillers > 0 ? "Try a short silent pause instead of a filler." : "Review the transcript for accuracy."} Not part of your answer score.</small></div>}
             {error && (
                 <div className="voice-error">
                     <Alert tone="warn">{error}</Alert>

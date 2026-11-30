@@ -169,3 +169,16 @@ def download_report(session_id: int, db: Session = Depends(get_db)):
     if data['session']['status'] != 'Completed':
         raise HTTPException(status_code=409, detail='Finish the interview before downloading the report.')
     return Response(build_report(data), media_type='application/pdf', headers={'Content-Disposition': f'attachment; filename="interview_{session_id}.pdf"', 'Cache-Control': 'no-store'})
+
+from pydantic import BaseModel
+from typing import Literal
+
+class NavigateQuestionRequest(BaseModel):
+    action: Literal["skip", "revisit"]
+    current_id: str
+    target: str | None = None
+
+@router.post("/{session_id}/navigate")
+def navigate_question(session_id: int, request: NavigateQuestionRequest, db: Session = Depends(get_db)):
+    return session_service.navigate_question(db, session_id, request.action, request.current_id, request.target)
+

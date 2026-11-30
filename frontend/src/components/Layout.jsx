@@ -4,11 +4,11 @@ import { BarChart3, Brain, History, Home, Mic } from "lucide-react";
 import { Icon } from "./ui";
 
 const NAV = [
-    { to: "/", label: "Home", Glyph: Home, end: true },
-    { to: "/setup", label: "Start Interview", Glyph: Mic },
-    { to: "/dashboard", label: "Dashboard", Glyph: BarChart3 },
-    { to: "/history", label: "History", Glyph: History },
-    { to: "/models", label: "ML Models", Glyph: Brain }
+    { to: "/", label: "Overview", Glyph: Home, end: true },
+    { to: "/setup", label: "Interview Studio", Glyph: Mic },
+    { to: "/dashboard", label: "Performance Analytics", Glyph: BarChart3 },
+    { to: "/history", label: "Interview History", Glyph: History },
+    { to: "/models", label: "ML Intelligence", Glyph: Brain }
 ];
 
 function readStored(key, fallback) {
@@ -74,7 +74,7 @@ export default function Layout({ children }) {
                     <Icon name="menu" size={20} />
                 </button>
                 <span className="mobile-brand">
-                    <span className="logo-mark sm"><Brain size={18} /></span>
+                    <img className="pro-logo small" src="/pro-brand.svg" alt="" />
                     AI Smart Interviewer
                 </span>
                 <button
@@ -98,9 +98,9 @@ export default function Layout({ children }) {
             <aside className={`sidebar ${mobileOpen ? "is-open" : ""}`} aria-label="Primary">
                 <div className="sidebar-top">
                     <NavLink to="/" className="brand" aria-label="AI Smart Interviewer home">
-                        <span className="logo-mark"><Brain size={22} /></span>
+                        <img className="pro-logo" src="/pro-brand.svg" alt="" />
                         <span className="brand-text">
-                            <strong>AI Smart Interviewer</strong>
+                            <strong>AI Smart Interviewer Pro</strong>
                             <small>Career preparation platform</small>
                         </span>
                     </NavLink>
@@ -115,12 +115,12 @@ export default function Layout({ children }) {
                 </div>
 
                 <nav className="nav">
-                    {NAV.map(({ to, label, Glyph, end }) => (
+                    {[["Workspace", NAV.slice(0,1)], ["Interview studio", [...NAV.slice(1,2), {to:"/resume",label:"Resume & Job Intelligence",Glyph:Brain}]], ["Assessments", [{to:"/assessments",label:"Assessment Center",Glyph:Brain}]], ["Learning", [{to:"/learning",label:"Learning Center",Glyph:Brain}]], ["Insights", NAV.slice(2,4)], ["System", NAV.slice(4)]].map(([group, items]) => <div className="pro-nav-group" key={group}><span className="pro-nav-heading">{group}</span>{items.map(({ to, label, Glyph, end }) => (
                         <NavLink key={to} to={to} end={end} className="nav-link" data-tip={label}>
                             <Glyph size={20} />
                             <span className="nav-label">{label}</span>
                         </NavLink>
-                    ))}
+                    ))}</div>)}
                 </nav>
 
                 <div className="sidebar-bottom">
@@ -150,7 +150,7 @@ export default function Layout({ children }) {
             </aside>
 
             <main className="main" id="main">
-                <div className="main-inner">{children}</div>
+                <div className="main-inner"><div className="pro-topbar"><span>Workspace / {NAV.find(n => n.to === location.pathname)?.label || (location.pathname.startsWith("/interview/") ? "Live interview" : location.pathname.startsWith("/results/") ? "Results" : "Overview")}</span><span className="pro-version">V4 Pro · Development</span></div>{children}</div>
             </main>
         </div>
     );

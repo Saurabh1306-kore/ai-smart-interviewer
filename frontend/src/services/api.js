@@ -110,3 +110,6 @@ export const downloadInterviewReport = async (id) => {
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
+
+export const navigateQuestion = async (id, data) => (await api.post(`/api/interview/${id}/navigate`, data)).data;
+

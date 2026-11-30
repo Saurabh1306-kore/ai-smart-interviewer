@@ -1,4 +1,6 @@
 import csv
+import hashlib
+from backend.services.review_policy import POLICY_VERSION
 import json
 from collections import Counter
 from fastapi import APIRouter, HTTPException
@@ -18,7 +20,7 @@ def rows(name):
 def diagnostics():
     try:
         config = json.loads(MODEL_CONFIG_PATH.read_text(encoding="utf-8-sig"))
-        return {"config": config, "classification": rows("classification_results.csv"),
+        return {"config": config, "quality": {"review_policy": POLICY_VERSION, "configuration_sha256": hashlib.sha256(MODEL_CONFIG_PATH.read_bytes()).hexdigest()}, "classification": rows("classification_results.csv"),
                 "test": rows("best_classifier_test_results.csv"), "report": rows("classification_report.csv"),
                 "regression": rows("regression_results.csv"), "clustering": rows("clustering_pca_results.csv"),
                 "profiles": rows("cluster_profiles.csv"), "splits": dict(Counter(r["Split"] for r in rows("dataset_split.csv"))),

@@ -53,6 +53,8 @@ class InterviewSession(Base):
     status = Column(String, default="In Progress")
 
     current_question_id = Column(String, nullable=True)
+    skipped_questions_json = Column(Text, nullable=True)
+    selection_reason = Column(String, nullable=True)
 
     created_at = Column(DateTime, default=utc_now)
 

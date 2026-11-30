@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { SessionPerformance } from "../components/PerformanceInsights";
+import StarCoaching from "../components/StarCoaching";
 import CoachingPanel, { EvaluationExplanation } from "../components/CoachingPanel";
 import { Link, useParams } from "react-router-dom";
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
@@ -90,6 +92,7 @@ export default function ResultsPage() {
                 </Alert>
             )}
 
+            <SessionPerformance data={data} id={id} />
             <section className="results-hero">
                 <div className="panel results-score">
                     <ScoreRing
@@ -154,6 +157,7 @@ export default function ResultsPage() {
                 </section>
             </div>
 
+            {completed && <section className="panel"><h2>Interview complete</h2><p>Thank you for completing your practice session. Review your feedback and plan your next practice.</p><button className="btn secondary" onClick={()=>{if(window.speechSynthesis && window.SpeechSynthesisUtterance){window.speechSynthesis.cancel(); window.speechSynthesis.speak(new SpeechSynthesisUtterance("Thank you for completing your interview. Review your feedback and keep practising."));}}}>Play closing remarks</button></section>}
             <CoachingPanel key={id} data={data} />
             <section className="section tight">
                 <div className="section-head">
@@ -210,6 +214,7 @@ export default function ResultsPage() {
                                     )}
 
                                     <EvaluationExplanation item={item} />
+                                    {data.session.job_role === "HR Interview" && <StarCoaching item={item} />}
                                     {(matched.length > 0 || missing.length > 0) && (
                                         <div className="keywords">
                                             {matched.length > 0 && (

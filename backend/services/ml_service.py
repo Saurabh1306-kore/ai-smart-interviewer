@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 from functools import lru_cache
+from backend.services.review_policy import review_reasons, POLICY_VERSION
 from backend.services.embedding_runtime import create_embedding_model
 
 from backend.config import MODELS_DIR, MODEL_CONFIG_PATH
@@ -227,9 +228,8 @@ class MLService:
             score_label
         ])) == 1
 
-        review_required = (
-            not agreement or confidence < 80
-        )
+        reasons = review_reasons(predicted_label, voting_label, score_label, score, confidence)
+        review_required = bool(reasons)
 
         status = (
             "Needs Review"
@@ -242,7 +242,7 @@ class MLService:
         if review_required:
 
             feedback = (
-                "The evaluation is uncertain. "
+                "The evaluation is uncertain: " + "; ".join(reasons) + ". "
                 "Review the reference answer and "
                 "expected key concepts."
             )
@@ -293,6 +293,8 @@ class MLService:
             "evaluation_status": status,
 
             "review_required": review_required,
+            "review_reasons": reasons,
+            "review_policy_version": POLICY_VERSION,
 
             "feedback": feedback,
 

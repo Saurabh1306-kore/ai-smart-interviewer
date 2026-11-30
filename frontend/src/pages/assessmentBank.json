@@ -1,0 +1,618 @@
+[
+  {
+    "category": "Python Developer",
+    "topic": "Python",
+    "question": "Which type is immutable?",
+    "options": [
+      "tuple",
+      "list",
+      "dict",
+      "set"
+    ],
+    "correct": "tuple",
+    "explanation": "Tuples cannot have their elements reassigned.",
+    "id": 1
+  },
+  {
+    "category": "Python Developer",
+    "topic": "Python",
+    "question": "What does len([1,2,3]) return?",
+    "options": [
+      "3",
+      "2",
+      "6",
+      "0"
+    ],
+    "correct": "3",
+    "explanation": "len counts elements.",
+    "id": 2
+  },
+  {
+    "category": "Python Developer",
+    "topic": "Python",
+    "question": "Which keyword handles an exception?",
+    "options": [
+      "except",
+      "raise",
+      "yield",
+      "import"
+    ],
+    "correct": "except",
+    "explanation": "except catches matching exceptions.",
+    "id": 3
+  },
+  {
+    "category": "Java Developer",
+    "topic": "Java",
+    "question": "Which keyword creates a subclass?",
+    "options": [
+      "extends",
+      "implements",
+      "import",
+      "package"
+    ],
+    "correct": "extends",
+    "explanation": "extends declares class inheritance.",
+    "id": 4
+  },
+  {
+    "category": "Java Developer",
+    "topic": "Java",
+    "question": "Which type stores true or false?",
+    "options": [
+      "boolean",
+      "int",
+      "char",
+      "String"
+    ],
+    "correct": "boolean",
+    "explanation": "boolean represents truth values.",
+    "id": 5
+  },
+  {
+    "category": "Java Developer",
+    "topic": "Java",
+    "question": "Which method is the usual entry point?",
+    "options": [
+      "main",
+      "start",
+      "run",
+      "init"
+    ],
+    "correct": "main",
+    "explanation": "The Java launcher invokes main.",
+    "id": 6
+  },
+  {
+    "category": "Software Engineer",
+    "topic": "Algorithms",
+    "question": "Binary search requires what?",
+    "options": [
+      "Sorted data",
+      "Random data",
+      "A graph",
+      "Duplicate values"
+    ],
+    "correct": "Sorted data",
+    "explanation": "Binary search relies on ordered comparisons.",
+    "id": 7
+  },
+  {
+    "category": "Software Engineer",
+    "topic": "Algorithms",
+    "question": "Typical binary search time complexity?",
+    "options": [
+      "O(log n)",
+      "O(n²)",
+      "O(n)",
+      "O(2^n)"
+    ],
+    "correct": "O(log n)",
+    "explanation": "Each comparison halves the search range.",
+    "id": 8
+  },
+  {
+    "category": "Software Engineer",
+    "topic": "Testing",
+    "question": "What is a unit test?",
+    "options": [
+      "Test of a small isolated component",
+      "Full production deployment",
+      "Database backup",
+      "UI theme"
+    ],
+    "correct": "Test of a small isolated component",
+    "explanation": "Unit tests verify individual units.",
+    "id": 9
+  },
+  {
+    "category": "Data Analyst",
+    "topic": "SQL",
+    "question": "Which clause filters rows before grouping?",
+    "options": [
+      "WHERE",
+      "HAVING",
+      "ORDER BY",
+      "SELECT"
+    ],
+    "correct": "WHERE",
+    "explanation": "WHERE filters input rows.",
+    "id": 10
+  },
+  {
+    "category": "Data Analyst",
+    "topic": "Statistics",
+    "question": "Median of 2, 4, 9?",
+    "options": [
+      "4",
+      "5",
+      "2",
+      "9"
+    ],
+    "correct": "4",
+    "explanation": "The middle ordered value is 4.",
+    "id": 11
+  },
+  {
+    "category": "Data Analyst",
+    "topic": "SQL",
+    "question": "Which aggregate counts rows?",
+    "options": [
+      "COUNT(*)",
+      "SUM(*)",
+      "AVG(*)",
+      "MAX(*)"
+    ],
+    "correct": "COUNT(*)",
+    "explanation": "COUNT(*) counts rows.",
+    "id": 12
+  },
+  {
+    "category": "AI/ML Engineer",
+    "topic": "ML",
+    "question": "Which algorithm is unsupervised?",
+    "options": [
+      "K-means",
+      "Logistic regression",
+      "Naive Bayes",
+      "Decision tree classifier"
+    ],
+    "correct": "K-means",
+    "explanation": "K-means groups unlabeled observations.",
+    "id": 13
+  },
+  {
+    "category": "AI/ML Engineer",
+    "topic": "ML",
+    "question": "What does recall measure?",
+    "options": [
+      "TP/(TP+FN)",
+      "TP/(TP+FP)",
+      "TN/(TN+FP)",
+      "FP/(FP+TN)"
+    ],
+    "correct": "TP/(TP+FN)",
+    "explanation": "Recall measures detected actual positives.",
+    "id": 14
+  },
+  {
+    "category": "AI/ML Engineer",
+    "topic": "ML",
+    "question": "Why use a held-out test set?",
+    "options": [
+      "Estimate generalization",
+      "Fit training weights",
+      "Choose every hyperparameter",
+      "Duplicate training samples"
+    ],
+    "correct": "Estimate generalization",
+    "explanation": "A held-out set estimates performance on unseen data.",
+    "id": 15
+  },
+  {
+    "category": "Electronics Engineer",
+    "topic": "Circuits",
+    "question": "Ohm’s law is?",
+    "options": [
+      "V=IR",
+      "V=I/R",
+      "V=R/I",
+      "V=I+R"
+    ],
+    "correct": "V=IR",
+    "explanation": "Voltage equals current times resistance.",
+    "id": 16
+  },
+  {
+    "category": "Electronics Engineer",
+    "topic": "Digital",
+    "question": "Output of AND with inputs 1 and 0?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "Undefined"
+    ],
+    "correct": "0",
+    "explanation": "AND is high only when both inputs are high.",
+    "id": 17
+  },
+  {
+    "category": "Electronics Engineer",
+    "topic": "Signals",
+    "question": "Unit of frequency?",
+    "options": [
+      "Hz",
+      "V",
+      "A",
+      "Ω"
+    ],
+    "correct": "Hz",
+    "explanation": "Hertz measures cycles per second.",
+    "id": 18
+  },
+  {
+    "category": "HR Interview",
+    "topic": "Workplace",
+    "question": "A deadline is at risk. Best initial action?",
+    "options": [
+      "Inform the team and propose a plan",
+      "Hide the delay",
+      "Blame a colleague",
+      "Ignore it"
+    ],
+    "correct": "Inform the team and propose a plan",
+    "explanation": "Early transparent communication supports planning.",
+    "id": 19
+  },
+  {
+    "category": "HR Interview",
+    "topic": "STAR",
+    "question": "What does R in STAR mean?",
+    "options": [
+      "Result",
+      "Role",
+      "Review",
+      "Risk"
+    ],
+    "correct": "Result",
+    "explanation": "Result describes the outcome.",
+    "id": 20
+  },
+  {
+    "category": "HR Interview",
+    "topic": "Workplace",
+    "question": "How should you respond to useful feedback?",
+    "options": [
+      "Listen and identify improvements",
+      "Dismiss it",
+      "Argue immediately",
+      "Avoid the reviewer"
+    ],
+    "correct": "Listen and identify improvements",
+    "explanation": "Constructive feedback supports improvement.",
+    "id": 21
+  },
+  {
+    "category": "Verbal ability",
+    "topic": "Grammar",
+    "question": "Choose the correct sentence.",
+    "options": [
+      "She has finished her work.",
+      "She have finished her work.",
+      "She has finish her work.",
+      "She finishing her work."
+    ],
+    "correct": "She has finished her work.",
+    "explanation": "Has agrees with she and takes the past participle.",
+    "id": 22
+  },
+  {
+    "category": "Verbal ability",
+    "topic": "Vocabulary",
+    "question": "Closest meaning of concise?",
+    "options": [
+      "Brief",
+      "Lengthy",
+      "Unclear",
+      "Slow"
+    ],
+    "correct": "Brief",
+    "explanation": "Concise means expressed briefly.",
+    "id": 23
+  },
+  {
+    "category": "Verbal ability",
+    "topic": "Grammar",
+    "question": "Choose the correct article: ___ honest person.",
+    "options": [
+      "An",
+      "A",
+      "The only",
+      "No article"
+    ],
+    "correct": "An",
+    "explanation": "Honest starts with a vowel sound.",
+    "id": 24
+  },
+  {
+    "category": "Quantitative aptitude",
+    "topic": "Percentages",
+    "question": "What is 20% of 50?",
+    "options": [
+      "10",
+      "5",
+      "20",
+      "25"
+    ],
+    "correct": "10",
+    "explanation": "Multiply the number by 0.2.",
+    "id": 25
+  },
+  {
+    "category": "Logical reasoning",
+    "topic": "Sequences",
+    "question": "Find the next term: 1, 4, 7, 10.",
+    "options": [
+      "13",
+      "11",
+      "16",
+      "12"
+    ],
+    "correct": "13",
+    "explanation": "Each term increases by 3.",
+    "id": 26
+  },
+  {
+    "category": "Quantitative aptitude",
+    "topic": "Percentages",
+    "question": "What is 20% of 100?",
+    "options": [
+      "20",
+      "10",
+      "40",
+      "50"
+    ],
+    "correct": "20",
+    "explanation": "Multiply the number by 0.2.",
+    "id": 27
+  },
+  {
+    "category": "Logical reasoning",
+    "topic": "Sequences",
+    "question": "Find the next term: 2, 5, 8, 11.",
+    "options": [
+      "14",
+      "12",
+      "17",
+      "13"
+    ],
+    "correct": "14",
+    "explanation": "Each term increases by 3.",
+    "id": 28
+  },
+  {
+    "category": "Quantitative aptitude",
+    "topic": "Percentages",
+    "question": "What is 20% of 150?",
+    "options": [
+      "30",
+      "15",
+      "60",
+      "75"
+    ],
+    "correct": "30",
+    "explanation": "Multiply the number by 0.2.",
+    "id": 29
+  },
+  {
+    "category": "Logical reasoning",
+    "topic": "Sequences",
+    "question": "Find the next term: 3, 6, 9, 12.",
+    "options": [
+      "15",
+      "13",
+      "18",
+      "14"
+    ],
+    "correct": "15",
+    "explanation": "Each term increases by 3.",
+    "id": 30
+  },
+  {
+    "category": "Quantitative aptitude",
+    "topic": "Percentages",
+    "question": "What is 20% of 200?",
+    "options": [
+      "40",
+      "20",
+      "80",
+      "100"
+    ],
+    "correct": "40",
+    "explanation": "Multiply the number by 0.2.",
+    "id": 31
+  },
+  {
+    "category": "Logical reasoning",
+    "topic": "Sequences",
+    "question": "Find the next term: 4, 7, 10, 13.",
+    "options": [
+      "16",
+      "14",
+      "19",
+      "15"
+    ],
+    "correct": "16",
+    "explanation": "Each term increases by 3.",
+    "id": 32
+  },
+  {
+    "category": "Quantitative aptitude",
+    "topic": "Percentages",
+    "question": "What is 20% of 250?",
+    "options": [
+      "50",
+      "25",
+      "100",
+      "125"
+    ],
+    "correct": "50",
+    "explanation": "Multiply the number by 0.2.",
+    "id": 33
+  },
+  {
+    "category": "Logical reasoning",
+    "topic": "Sequences",
+    "question": "Find the next term: 5, 8, 11, 14.",
+    "options": [
+      "17",
+      "15",
+      "20",
+      "16"
+    ],
+    "correct": "17",
+    "explanation": "Each term increases by 3.",
+    "id": 34
+  },
+  {
+    "category": "Quantitative aptitude",
+    "topic": "Percentages",
+    "question": "What is 20% of 300?",
+    "options": [
+      "60",
+      "30",
+      "120",
+      "150"
+    ],
+    "correct": "60",
+    "explanation": "Multiply the number by 0.2.",
+    "id": 35
+  },
+  {
+    "category": "Logical reasoning",
+    "topic": "Sequences",
+    "question": "Find the next term: 6, 9, 12, 15.",
+    "options": [
+      "18",
+      "16",
+      "21",
+      "17"
+    ],
+    "correct": "18",
+    "explanation": "Each term increases by 3.",
+    "id": 36
+  },
+  {
+    "category": "Quantitative aptitude",
+    "topic": "Percentages",
+    "question": "What is 20% of 350?",
+    "options": [
+      "70",
+      "35",
+      "140",
+      "175"
+    ],
+    "correct": "70",
+    "explanation": "Multiply the number by 0.2.",
+    "id": 37
+  },
+  {
+    "category": "Logical reasoning",
+    "topic": "Sequences",
+    "question": "Find the next term: 7, 10, 13, 16.",
+    "options": [
+      "19",
+      "17",
+      "22",
+      "18"
+    ],
+    "correct": "19",
+    "explanation": "Each term increases by 3.",
+    "id": 38
+  },
+  {
+    "category": "Quantitative aptitude",
+    "topic": "Percentages",
+    "question": "What is 20% of 400?",
+    "options": [
+      "80",
+      "40",
+      "160",
+      "200"
+    ],
+    "correct": "80",
+    "explanation": "Multiply the number by 0.2.",
+    "id": 39
+  },
+  {
+    "category": "Logical reasoning",
+    "topic": "Sequences",
+    "question": "Find the next term: 8, 11, 14, 17.",
+    "options": [
+      "20",
+      "18",
+      "23",
+      "19"
+    ],
+    "correct": "20",
+    "explanation": "Each term increases by 3.",
+    "id": 40
+  },
+  {
+    "category": "Quantitative aptitude",
+    "topic": "Percentages",
+    "question": "What is 20% of 450?",
+    "options": [
+      "90",
+      "45",
+      "180",
+      "225"
+    ],
+    "correct": "90",
+    "explanation": "Multiply the number by 0.2.",
+    "id": 41
+  },
+  {
+    "category": "Logical reasoning",
+    "topic": "Sequences",
+    "question": "Find the next term: 9, 12, 15, 18.",
+    "options": [
+      "21",
+      "19",
+      "24",
+      "20"
+    ],
+    "correct": "21",
+    "explanation": "Each term increases by 3.",
+    "id": 42
+  },
+  {
+    "category": "Quantitative aptitude",
+    "topic": "Percentages",
+    "question": "What is 20% of 500?",
+    "options": [
+      "100",
+      "50",
+      "200",
+      "250"
+    ],
+    "correct": "100",
+    "explanation": "Multiply the number by 0.2.",
+    "id": 43
+  },
+  {
+    "category": "Logical reasoning",
+    "topic": "Sequences",
+    "question": "Find the next term: 10, 13, 16, 19.",
+    "options": [
+      "22",
+      "20",
+      "25",
+      "21"
+    ],
+    "correct": "22",
+    "explanation": "Each term increases by 3.",
+    "id": 44
+  }
+]

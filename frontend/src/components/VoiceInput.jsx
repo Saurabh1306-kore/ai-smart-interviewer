@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { Mic, MicOff } from "lucide-react";
 import { Alert } from "./ui";
 import "./communication.css";
+import { saveObservation } from "./performanceStore";
 
 export default function VoiceInput({
+    historySession, historyQuestion,
     onTranscript,
     disabled = false
 }) {
@@ -11,6 +13,7 @@ export default function VoiceInput({
     const started = useRef(null);
     const transcriptRef = useRef("");
     const [stats, setStats] = useState(null);
+    useEffect(() => { if (stats) saveObservation(historySession, "speech", historyQuestion, stats); }, [stats, historySession, historyQuestion]);
     function finishStats() {
         if (started.current === null) return;
         const seconds = (performance.now() - started.current) / 1000;

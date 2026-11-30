@@ -1,6 +1,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import "./communication.css";
+import { saveObservation } from "./performanceStore";
 
 import {
     FaceLandmarker,
@@ -15,11 +16,12 @@ import {
 } from "lucide-react";
 
 
-export default function CameraMonitor() {
+export default function CameraMonitor({historySession}) {
 
     const videoRef = useRef(null);
     const counts = useRef({total:0, visible:0, aligned:0, movement:0, previous:null});
     const [observations, setObservations] = useState(null);
+    useEffect(() => { if (observations) saveObservation(historySession, "camera", "latest", observations); }, [observations, historySession]);
     const streamRef = useRef(null);
     const modelRef = useRef(null);
     const animationRef = useRef(null);

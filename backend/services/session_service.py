@@ -1,4 +1,3 @@
-
 import json
 from datetime import datetime, timezone, timedelta
 
@@ -49,7 +48,11 @@ def public_question(question):
 # 1. SELECT NEXT QUESTION
 # ==================================================
 
-def select_next_question(db, session):
+def skipped_ids(session):
+    return json.loads(session.skipped_questions_json or "[]")
+
+
+def select_next_question(db, session, previous=None, feedback=None, exclude_current=False):
 
     service = get_question_service()
 
@@ -75,8 +78,17 @@ def select_next_question(db, session):
         .isin(answered_ids)
     ]
 
+    if exclude_current:
+        pool = pool[pool["Question_ID"].astype(str) != session.current_question_id]
     if pool.empty:
         return None
+    if not session.adaptive_enabled:
+        pool = pool[pool["Difficulty"] == session.current_difficulty]
+    if pool.empty:
+        return None
+    fresh = pool[~pool["Question_ID"].astype(str).isin(skipped_ids(session))]
+    if not fresh.empty:
+        pool = fresh
 
     preferred = pool[
         pool["Difficulty"]
@@ -103,7 +115,50 @@ def select_next_question(db, session):
             distances == distances.min()
         ]
 
+    session.selection_reason = "Difficulty-matched question"
+    if previous is not None and session.adaptive_enabled:
+        related = preferred[preferred["Topic"] == previous["Topic"]]
+        if not related.empty:
+            missing = [str(k).lower() for k in (feedback or {}).get("missing_keywords", []) if str(k).strip()]
+            def overlap(row):
+                text = (str(row["Question"]) + " " + str(row["Expected_Keywords"])).lower()
+                return sum(k in text for k in missing)
+            ranks = related.apply(overlap, axis=1)
+            if ranks.max() > 0:
+                related = related[ranks == ranks.max()]
+                session.selection_reason = "Follow-up targeting missing concepts"
+            else:
+                session.selection_reason = "Follow-up on previous topic"
+            preferred = related
     return preferred.sample(1).iloc[0].to_dict()
+
+
+def navigate_question(db, session_id, action, current_id, target=None):
+    session = get_session(db, session_id)
+    if session.status != "In Progress" or session.current_question_id != current_id:
+        raise HTTPException(409, "Interview question changed. Refresh and retry.")
+    pending = skipped_ids(session)
+    if action == "revisit":
+        if target not in pending:
+            raise HTTPException(400, "Question is not in the skipped list.")
+        question = get_question_service().get_question_by_id(target)
+        if question is None:
+            raise HTTPException(404, "Question unavailable.")
+        session.selection_reason = "Revisited question"
+    else:
+        question = select_next_question(db, session, exclude_current=True)
+        if question is None:
+            raise HTTPException(400, "No other question available. Answer this question or finish.")
+        session.selection_reason = "Question postponed"
+    next_id = str(question["Question_ID"])
+    pending = [q for q in pending if q != next_id and q != current_id]
+    pending.append(current_id)
+    session.skipped_questions_json = json.dumps(pending)
+    session.current_question_id = next_id
+    session.current_difficulty = question["Difficulty"]
+    db.commit()
+    db.refresh(session)
+    return {"session": session_data(session), "question": public_question(question)}
 
 
 # ==================================================
@@ -126,6 +181,8 @@ def session_data(session):
 
     return {
         "session_id": session.id,
+        "skipped_questions": [public_question(q) for q in (get_question_service().get_question_by_id(i) for i in skipped_ids(session)) if q is not None],
+        "selection_reason": session.selection_reason,
         "duration_minutes": session.duration_minutes,
         "deadline_at": utc_iso(session.deadline_at),
         "server_now": datetime.now(timezone.utc).isoformat(),
@@ -390,12 +447,13 @@ def submit_answer(db, session_id, request):
         adaptive_enabled=session.adaptive_enabled
     )
 
+    session.skipped_questions_json = json.dumps([i for i in skipped_ids(session) if i != request.question_id])
     next_question = None
 
     if not deadline_passed(session) and session.answered_questions < session.total_questions:
 
         next_question = select_next_question(
-            db, session
+            db, session, previous=question, feedback=feedback
         )
 
     if next_question is None:
@@ -413,6 +471,7 @@ def submit_answer(db, session_id, request):
         session.current_question_id = str(
             next_question["Question_ID"]
         )
+        session.skipped_questions_json = json.dumps([i for i in skipped_ids(session) if i != session.current_question_id])
 
         session.current_difficulty = (
             next_question["Difficulty"]

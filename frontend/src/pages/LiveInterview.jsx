@@ -1,9 +1,10 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { ArrowRight, Flag, Send, Volume2 } from "lucide-react";
+import { StudioControls, SavedQuestions } from "../components/StudioTools";
 import VoiceInput from "../components/VoiceInput";
 import AIInterviewer from "../components/AIInterviewer";
-import { finishInterview, getSession, submitAnswer } from "../services/api";
+import { finishInterview, getSession, submitAnswer, navigateQuestion } from "../services/api";
 import {
     Alert, Badge, Icon, MeterBar, ScoreRing, Skeleton,
     clampPercent, errorMessage, labelTone
@@ -34,6 +35,7 @@ export default function LiveInterview() {
     const navigate = useNavigate();
 
     const experience = new URLSearchParams(window.location.search).get("experience") === "realistic" ? "realistic" : "practice";
+    const personality = new URLSearchParams(window.location.search).get("personality") || "professional";
     const [speaking, setSpeaking] = useState(false);
     const [session, setSession] = useState(null);
     const [question, setQuestion] = useState(null);
@@ -114,6 +116,17 @@ export default function LiveInterview() {
         }
     }
 
+    async function moveQuestion(action, target) {
+        if (busy || feedback || !question || remaining === 0) return;
+        if (answer.trim() && !window.confirm("Discard the unsent draft and move to another question?")) return;
+        setBusy(true); setError(""); window.speechSynthesis?.cancel();
+        try {
+            const result = await navigateQuestion(id, {action, target, current_id: question.Question_ID});
+            setSession(result.session); setQuestion(result.question); setAnswer("");
+        } catch(e) { setError(errorMessage(e)); }
+        finally { setBusy(false); }
+    }
+
     async function handleFinish() {
 
         if (!window.confirm("Finish this interview?")) return;
@@ -154,7 +167,7 @@ export default function LiveInterview() {
 
     return (
         <>
-            <header className="live-head">
+            <header className="live-head studio-head">
                 <div className="live-head-info">
                     <h1>{session.job_role}</h1>
                     <div className="live-meta">
@@ -164,7 +177,7 @@ export default function LiveInterview() {
                     </div>
                 </div>
 
-                <div className="live-head-actions">
+                <div className="live-head-actions"><StudioControls question={feedback?null:question} role={session.job_role} />
                     {session.deadline_at && inProgress && (
                         <div className={`timer ${lowTime ? "low" : ""}`} role="timer" aria-label="Time remaining">
                             <Icon name="clock" size={18} />
@@ -198,7 +211,7 @@ export default function LiveInterview() {
                 )}
             </div>
 
-            {error && <Alert tone="error" title="Something went wrong">{error}</Alert>}
+            {error && <Alert tone="error" title="Something went wrong">{error}</Alert>}<SavedQuestions />
 
             <div className={`live-workspace ${showCamera ? "with-camera" : ""}`}>
                 <div className="live-main">
@@ -289,17 +302,23 @@ export default function LiveInterview() {
                             </div>
 
                             <h2 className="question-text">{question.Question}</h2>
+                            {experience === "practice" && session.selection_reason && <p className="muted small-text">{session.selection_reason}</p>}
+                            <div className="subpanel"><h3>Interview timeline</h3><p>{session.answered_questions} answered · 1 current · {(session.skipped_questions || []).length} postponed</p>
+                            <button type="button" className="btn secondary" disabled={busy || remaining===0} onClick={()=>moveQuestion("skip")}>Skip for now</button>
+                            {(session.skipped_questions || []).map(q=><p key={q.Question_ID}><button type="button" className="btn secondary" disabled={busy || remaining===0} onClick={()=>moveQuestion("revisit",q.Question_ID)}>Revisit: {q.Question}</button></p>)}
+                            <p className="muted small-text">Postponed questions do not count as answers. The interview still ends at its answer limit or deadline.</p></div>
+                            {experience === "practice" && session.job_role === "HR Interview" && <p className="muted">For experience-based questions, describe the Situation, Task, Action and Result (STAR).</p>}
 
-                            <AIInterviewer key={question.Question_ID} question={question.Question} auto={session.interview_mode !== "Text"} disabled={busy || remaining === 0} onSpeaking={setSpeaking} />
+                            <AIInterviewer key={question.Question_ID} question={`${session.answered_questions===0 ? (personality==="friendly"?"Welcome! Take your time. ":personality==="challenging"?"Welcome. Aim for precise, specific answers. ":"Welcome to your mock interview. ") : (personality==="friendly"?"Let's continue. ":personality==="challenging"?"Next question. Be specific. ":"Moving to the next question. ")}${question.Question}`} auto={session.interview_mode !== "Text"} disabled={busy || remaining === 0} onSpeaking={setSpeaking} />
 
                             {session.interview_mode !== "Text" && (
-                                <VoiceInput
+                                <VoiceInput historySession={id} historyQuestion={question.Question_ID} key={question.Question_ID}
                                     onTranscript={setAnswer}
                                     disabled={busy || speaking || remaining === 0}
                                 />
                             )}
 
-                            <div className="editor">
+                            <div className="editor"><p className="muted small-text">{session.interview_mode!=="Text"?"Live transcript / editable answer. Review before submitting.":"Compose your answer below."}</p>
                                 <label htmlFor="answer" className="editor-label">Your answer</label>
                                 <textarea
                                     id="answer"
@@ -344,7 +363,7 @@ export default function LiveInterview() {
                                 <Skeleton height={180} />
                             </div>
                         }>
-                            <CameraMonitor />
+                            <CameraMonitor historySession={id} />
                         </Suspense>
                     </aside>
                 )}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { PerformanceOverview } from "../components/PerformanceInsights";
 import { Link } from "react-router-dom";
 import {
     Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart,
@@ -80,9 +81,10 @@ export default function Dashboard() {
 
     return (
         <>
+            <PerformanceOverview sessions={data.sessions} />
             <PageHeader
                 title="Performance dashboard"
-                subtitle="All local practice sessions, including test data. Scores are experimental estimates."
+                subtitle="All saved practice sessions in this environment, including test data. Scores are experimental estimates."
                 actions={
                     <button className="btn secondary" onClick={reload}>
                         <Icon name="refresh" size={16} /> Refresh
@@ -90,7 +92,7 @@ export default function Dashboard() {
                 }
             />
 
-            <section className="kpi-grid" aria-label="Key figures">
+            <div className="pro-dashboard-intro"><div><strong>Practice intelligence</strong><p className="muted">Track activity, review estimated performance and plan your next session.</p></div><Link className="btn" to="/setup">Start practice</Link></div><section className="kpi-grid" aria-label="Key figures">
                 <Stat label="Total interviews" value={s.total_interviews} />
                 <Stat label="Completed interviews" value={s.completed_interviews} tone="success" />
                 <Stat label="Average estimated score" value={hasAnswers ? `${s.average_score}%` : "N/A"} tone="brand" />

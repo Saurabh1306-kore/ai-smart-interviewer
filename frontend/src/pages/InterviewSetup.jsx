@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Camera, Mic, Monitor, Play } from "lucide-react";
+import { DeviceCheck } from "../components/StudioTools";
 import { getRoles, getTopics, startInterview } from "../services/api";
 import { Alert, Icon, PageHeader, ROLES, Skeleton, errorMessage } from "../components/ui";
 
@@ -26,6 +27,7 @@ export default function InterviewSetup() {
         new URLSearchParams(window.location.search)
             .get("role") || "Python Developer";
 
+    const [personality,setPersonality]=useState("professional");
     const [experience, setExperience] = useState("practice");
     const [availableRoles, setRoles] = useState([]);
     const [topics, setTopics] = useState([]);
@@ -80,6 +82,7 @@ export default function InterviewSetup() {
         return () => { active = false; };
     }, [form.job_role]);
 
+    const [step, setStep] = useState(0);
     const nameInvalid = !form.candidate_name.trim();
     const questionCount = Number(form.total_questions);
     const countInvalid = !form.duration_minutes && (
@@ -90,7 +93,8 @@ export default function InterviewSetup() {
         event.preventDefault();
         setSubmitted(true);
 
-        if (nameInvalid || countInvalid) return;
+        if (step !== 2) return;
+        if (nameInvalid || countInvalid || topicsLoading) return;
 
         setBusy(true);
         setError("");
@@ -103,7 +107,7 @@ export default function InterviewSetup() {
                 duration_minutes: Number(form.duration_minutes) || null
             });
 
-            navigate(`/interview/${result.session.session_id}?experience=${experience}`);
+            navigate(`/interview/${result.session.session_id}?experience=${experience}&personality=${personality}`);
 
         } catch (e) {
             setError(errorMessage(e));
@@ -125,11 +129,12 @@ export default function InterviewSetup() {
             />
 
             <form className="setup-layout" onSubmit={handleStart} noValidate>
-                <div className="setup-main">
+                <div className="setup-main"><div className="pro-steps" aria-label="Setup progress">{["Candidate & role","Interview settings","Review & launch"].map((label,i)=><button type="button" key={label} disabled={busy || i>step} aria-current={i===step?"step":undefined} onClick={()=>setStep(i)}><b>{i+1}</b>{label}</button>)}</div>
 
                     {error && <Alert tone="error" title="Could not complete the request">{error}</Alert>}
+                    {step===1 && <section className="panel"><h2>Interviewer style</h2><label htmlFor="personality">Conversation style (does not change scoring)</label><select id="personality" value={personality} onChange={e=>setPersonality(e.target.value)}><option value="professional">Professional</option><option value="friendly">Friendly</option><option value="challenging">Challenging</option></select>{form.interview_mode!=="Text"&&<DeviceCheck camera={form.interview_mode==="Voice + Camera"}/>}</section>}
 
-                    <section className="panel">
+                    <section className="panel" hidden={step !== 0}>
                         <h2 className="panel-title">Candidate</h2>
                         <label htmlFor="candidate-name">Your name</label>
                         <input
@@ -146,7 +151,7 @@ export default function InterviewSetup() {
                         )}
                     </section>
 
-                    <section className="panel">
+                    <section className="panel" hidden={step !== 0}>
                         <h2 className="panel-title">Job role</h2>
                         <div className="choice-grid roles" role="radiogroup" aria-label="Job role">
                             {roleList.map(role => (
@@ -164,7 +169,7 @@ export default function InterviewSetup() {
                         </div>
                     </section>
 
-                    <section className="panel">
+                    <section className="panel" hidden={step !== 0}>
                         <h2 className="panel-title">Starting difficulty</h2>
                         <div className="choice-grid three" role="radiogroup" aria-label="Starting difficulty">
                             {DIFFICULTIES.map(d => (
@@ -186,7 +191,7 @@ export default function InterviewSetup() {
                         </div>
                     </section>
 
-                    <section className="panel">
+                    <section className="panel" hidden={step !== 0}>
                         <h2 className="panel-title">Topic</h2>
                         <div className="chip-wrap" role="radiogroup" aria-label="Interview topic">
                             <button
@@ -216,7 +221,7 @@ export default function InterviewSetup() {
                         </div>
                     </section>
 
-                    <section className="panel">
+                    <section className="panel" hidden={step !== 1}>
                         <h2 className="panel-title">Interview experience</h2>
                         <div className="choice-grid">
                             {[['practice','Practice','Immediate coaching after each answer'],['realistic','Realistic','Feedback only at the end']].map(([value,label,description]) => <button key={value} type="button" className={`choice ${experience === value ? 'selected' : ''}`} aria-pressed={experience === value} onClick={() => setExperience(value)}><strong>{label}</strong><small>{description}</small></button>)}
@@ -240,7 +245,7 @@ export default function InterviewSetup() {
                         </div>
                     </section>
 
-                    <section className="panel">
+                    <section className="panel" hidden={step !== 1}>
                         <h2 className="panel-title">Interview format</h2>
                         <div className="segmented" role="radiogroup" aria-label="Interview format">
                             <button
@@ -304,7 +309,7 @@ export default function InterviewSetup() {
                         )}
                     </section>
 
-                    <section className="panel">
+                    <section className="panel" hidden={step !== 1}>
                         <label className="switch-row" htmlFor="adaptive">
                             <span>
                                 <strong>Adaptive difficulty</strong>
@@ -322,7 +327,7 @@ export default function InterviewSetup() {
                             />
                         </label>
                     </section>
-                </div>
+                {step===2 && <section className="panel"><h2>Ready to launch?</h2><p>Review your settings in the summary. You can go back to change them before starting.</p></section>}<div className="actions pro-step-actions">{step>0 && <button type="button" className="btn secondary" disabled={busy} onClick={()=>setStep(s=>s-1)}>Back</button>}{step<2 && <button type="button" className="btn" disabled={busy || topicsLoading} onClick={()=>{setSubmitted(true);if(step===0&&nameInvalid)return;if(step===1&&countInvalid)return;setStep(s=>s+1);}}>Continue</button>}</div></div>
 
                 <aside className="setup-summary">
                     <div className="panel summary-card">
@@ -341,7 +346,7 @@ export default function InterviewSetup() {
                                 <Icon name="info" size={14} /> The camera and microphone need your browser permission. Camera guidance never changes your score.
                             </p>
                         )}
-                        <button className="btn btn-lg btn-block" disabled={busy}>
+                        <button className="btn btn-lg btn-block" disabled={busy || step !== 2 || topicsLoading || nameInvalid || countInvalid}>
                             {busy ? <span className="spinner" aria-hidden="true" /> : <Play size={18} />}
                             {busy ? "Starting..." : "Start interview"}
                         </button>

@@ -43,4 +43,9 @@ def init_db():
         if "deadline_at" not in columns:
             conn.execute(text("ALTER TABLE interview_sessions ADD COLUMN deadline_at DATETIME"))
 
+        if "skipped_questions_json" not in columns:
+            conn.execute(text("ALTER TABLE interview_sessions ADD COLUMN skipped_questions_json TEXT"))
+        if "selection_reason" not in columns:
+            conn.execute(text("ALTER TABLE interview_sessions ADD COLUMN selection_reason VARCHAR"))
+
     print("DATABASE INITIALIZED SUCCESSFULLY")

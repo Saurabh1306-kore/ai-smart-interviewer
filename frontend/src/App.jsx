@@ -9,6 +9,9 @@ import HomePage from "./pages/Home";
 import InterviewSetup from "./pages/InterviewSetup";
 
 // Heavier pages are split into separate files and loaded on demand.
+const LearningCenter = lazy(() => import("./pages/LearningCenter"));
+const AssessmentCenter = lazy(() => import("./pages/AssessmentCenter"));
+const ResumeIntelligence = lazy(() => import("./pages/ResumeIntelligence"));
 const LiveInterview = lazy(() => import("./pages/LiveInterview"));
 const ResultsPage = lazy(() => import("./pages/Results"));
 const AdvancedDashboard = lazy(() => import("./pages/Dashboard"));
@@ -68,6 +71,9 @@ function InterviewApplication() {
                     <Routes>
                         <Route path="/" element={<HomePage />} />
 
+                        <Route path="/learning" element={<LearningCenter />} />
+                        <Route path="/assessments" element={<AssessmentCenter />} />
+                        <Route path="/resume" element={<ResumeIntelligence />} />
                         <Route path="/setup"
                             element={<InterviewSetup />} />
 

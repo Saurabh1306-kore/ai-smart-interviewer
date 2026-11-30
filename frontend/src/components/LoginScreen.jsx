@@ -22,12 +22,12 @@ export default function LoginScreen({ password, setPassword, onSubmit, busy, err
         <main className="login-shell">
             <section className="login-aside" aria-label="About AI Smart Interviewer">
                 <div className="login-brand">
-                    <span className="logo-mark"><Brain size={24} /></span>
-                    <strong>AI Smart Interviewer</strong>
+                    <img className="pro-logo" src="/pro-brand.svg" alt="" />
+                    <strong>AI Smart Interviewer Pro</strong>
                 </div>
 
                 <div className="login-pitch">
-                    <h1>Mock interviews that score your answers and explain why.</h1>
+                    <h1>Prepare smarter. Perform better.</h1>
                     <p>
                         Practise technical and HR questions by typing, speaking or
                         speaking on camera. Each answer is evaluated with

@@ -1,3 +1,4 @@
+import { SavedQuestions } from "../components/StudioTools";
 import { Link } from "react-router-dom";
 import {
     ArrowRight, BarChart3, Brain, Camera, Code, Cpu,
@@ -100,11 +101,11 @@ export default function HomePage() {
         <>
             <section className="hero">
                 <div className="hero-copy">
-                    <span className="pill"><Icon name="zap" size={14} /> AI-powered interview preparation</span>
+                    <span className="pill"><Icon name="zap" size={14} /> AI Smart Interviewer Pro · Career preparation</span>
                     <h1>
-                        Practise the interview.
+                        Prepare smarter.
                         <br />
-                        <span className="grad-text">Know exactly how you did.</span>
+                        <span className="grad-text">Perform better.</span>
                     </h1>
                     <p>
                         Role-specific mock interviews with adaptive questions, machine
@@ -123,6 +124,7 @@ export default function HomePage() {
                 <HeroPreview />
             </section>
 
+            <section className="pro-workspace"><div className="section-head"><h2>Explore your workspace</h2><p className="muted">Choose a working module to continue your preparation.</p></div><div className="pro-module-grid">{[["/learning","Learning Center","Flashcards, daily goals and revision",Brain],["/assessments","Assessment Center","Technical, aptitude and coding practice",Brain],["/resume","Resume & Job Intelligence","Match skills and prepare for a target job",Brain],["/setup","Interview Studio","Adaptive technical and HR practice",Mic],["/dashboard","Performance Analytics","Review actual session metrics",BarChart3],["/history","Interview History","Review previous answers and reports",Monitor],["/models","ML Intelligence","Explore model diagnostics",Brain]].map(([to,title,description,Glyph])=><Link key={to} to={to} className="pro-module"><Glyph size={25}/><h3>{title}</h3><p>{description}</p><span>Open workspace <ArrowRight size={15}/></span></Link>)}</div><details className="pro-upcoming"><summary>Upcoming V4 modules</summary><p>Advanced reports. These modules are not available yet.</p></details></section>
             <section className="stat-strip" aria-label="Platform summary">
                 {[
                     ["700", "interview questions"],
@@ -232,6 +234,7 @@ export default function HomePage() {
                     <Link to="/models">ML models</Link>
                 </nav>
             </footer>
-        </>
+        <SavedQuestions />
+</>
     );
 }

@@ -202,6 +202,7 @@ export default function MLDiagnostics() {
                 Dataset: {c.dataset_type}. Human validation: {c.human_validation}. These results do not establish accuracy on real interview candidates.
             </Alert>
 
+            <section className="panel" style={{padding:16,marginBlock:16}}><h2>Evaluation quality</h2><p>Review policy: {d.quality?.review_policy || "Legacy"}. Disagreement, confidence below 80%, or scores within three points of a category boundary require review. Confidence is not a calibrated probability of correctness.</p><p style={{overflowWrap:"anywhere"}}>Model configuration fingerprint: {d.quality?.configuration_sha256 || "Unavailable"}</p><p>Human validation remains pending. Technical scores are unchanged by the review policy.</p></section>
             <div className="tabs" role="tablist" aria-label="Diagnostics sections">
                 {TABS.map(([key, label]) => (
                     <button

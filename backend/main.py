@@ -56,6 +56,9 @@ def preload_production_models():
         from backend.services.ml_service import get_ml_service
         get_ml_service()
 
+from backend.services.quality_guard import quality_guard
+app.middleware("http")(quality_guard)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
@@ -113,6 +116,8 @@ app.include_router(interview.router)
 from backend.database.connection import init_db
 
 init_db()
+from backend.routes import accounts
+app.include_router(accounts.router)
 from backend.routes import dashboard
 
 app.include_router(dashboard.router)

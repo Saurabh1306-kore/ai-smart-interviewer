@@ -1,0 +1,3 @@
+export const modules = [
+["Overview","/","home workspace"],["Interview Studio","/setup","mock voice camera"],["Multi-round Studio","/rounds","managerial HR technical"],["Resume Intelligence","/resume","CV job description"],["Assessment Center","/assessments","MCQ aptitude"],["Coding Studio","/coding","Python DSA"],["Learning Center","/learning","flashcards revision"],["Career Coach","/coach","roadmap daily plan"],["Performance Analytics","/dashboard","scores progress"],["Interview History","/history","results reports"],["ML Intelligence","/models","models diagnostics"]];
+export function searchModules(query){const terms=query.toLowerCase().trim().split(/\s+/).filter(Boolean);return modules.filter(m=>terms.every(t=>m.join(" ").toLowerCase().includes(t)));}

@@ -1,4 +1,5 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
+from backend.routes.accounts import authenticated_db
 
 from backend.schemas.interview import (
     AnswerEvaluationRequest
@@ -20,7 +21,8 @@ router = APIRouter(
 
 @router.post("/evaluate")
 def evaluate_answer(
-    request: AnswerEvaluationRequest
+    request: AnswerEvaluationRequest,
+    db=Depends(authenticated_db)
 ):
 
     question = (
@@ -79,7 +81,7 @@ def evaluate_answer(
 from fastapi import Depends
 from sqlalchemy.orm import Session
 
-from backend.database.connection import get_db
+from backend.routes.accounts import authenticated_db
 
 from backend.schemas.interview import (
     StartInterviewRequest,
@@ -92,7 +94,7 @@ from backend.services import session_service
 @router.post("/start")
 def start_session(
     request: StartInterviewRequest,
-    db: Session = Depends(get_db)
+    db: Session = Depends(authenticated_db)
 ):
 
     return session_service.start_interview(
@@ -104,7 +106,7 @@ def start_session(
 def submit_session_answer(
     session_id: int,
     request: SubmitAnswerRequest,
-    db: Session = Depends(get_db)
+    db: Session = Depends(authenticated_db)
 ):
 
     return session_service.submit_answer(
@@ -115,7 +117,7 @@ def submit_session_answer(
 @router.get("/{session_id}")
 def get_session_status(
     session_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(authenticated_db)
 ):
 
     session = session_service.get_session(
@@ -142,7 +144,7 @@ def get_session_status(
 @router.post("/{session_id}/finish")
 def finish_session(
     session_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(authenticated_db)
 ):
 
     return session_service.finish_interview(
@@ -153,7 +155,7 @@ def finish_session(
 @router.get("/{session_id}/results")
 def get_session_results(
     session_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(authenticated_db)
 ):
 
     return session_service.get_results(
@@ -164,7 +166,7 @@ from fastapi.responses import Response
 from backend.services.report_service import build_report
 
 @router.get("/{session_id}/report")
-def download_report(session_id: int, db: Session = Depends(get_db)):
+def download_report(session_id: int, db: Session = Depends(authenticated_db)):
     data = session_service.get_results(db, session_id)
     if data['session']['status'] != 'Completed':
         raise HTTPException(status_code=409, detail='Finish the interview before downloading the report.')
@@ -179,6 +181,5 @@ class NavigateQuestionRequest(BaseModel):
     target: str | None = None
 
 @router.post("/{session_id}/navigate")
-def navigate_question(session_id: int, request: NavigateQuestionRequest, db: Session = Depends(get_db)):
+def navigate_question(session_id: int, request: NavigateQuestionRequest, db: Session = Depends(authenticated_db)):
     return session_service.navigate_question(db, session_id, request.action, request.current_id, request.target)
-

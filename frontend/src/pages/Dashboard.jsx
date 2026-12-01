@@ -1,3 +1,4 @@
+import {accountLocal} from "../services/accountStorage";
 import { useEffect, useState } from "react";
 import { PerformanceOverview } from "../components/PerformanceInsights";
 import { Link } from "react-router-dom";
@@ -27,6 +28,8 @@ const tip = {
 const axis = { fill: "var(--muted)", fontSize: 12 };
 
 export default function Dashboard() {
+    const [prefs, setPrefs] = useState(() => {try{return JSON.parse(accountLocal.getItem("premium_dashboard") || "{}") || {}}catch{return {}}});
+    function toggle(k){const next={...prefs,[k]:prefs[k]===false};setPrefs(next);try{accountLocal.setItem("premium_dashboard",JSON.stringify(next))}catch{}}
     const [data, setData] = useState(null);
     const [error, setError] = useState("");
     const [refresh, setRefresh] = useState(0);
@@ -81,10 +84,11 @@ export default function Dashboard() {
 
     return (
         <>
-            <PerformanceOverview sessions={data.sessions} />
+            <div className="premium-dashboard-options" aria-label="Dashboard preferences">{[["overview","Detailed analytics"],["charts","Trend and completion"],["activity","Roles and recent activity"]].map(([k,label])=><label key={k}><input type="checkbox" checked={prefs[k]!==false} onChange={()=>toggle(k)}/>{label}</label>)}</div>
+            {prefs.overview!==false && <PerformanceOverview sessions={data.sessions} />}
             <PageHeader
                 title="Performance dashboard"
-                subtitle="All saved practice sessions in this environment, including test data. Scores are experimental estimates."
+                subtitle="Your saved practice sessions. Scores are experimental estimates."
                 actions={
                     <button className="btn secondary" onClick={reload}>
                         <Icon name="refresh" size={16} /> Refresh
@@ -105,7 +109,7 @@ export default function Dashboard() {
                 <div><span>Answers needing review</span><strong>{s.answers_requiring_review}</strong></div>
             </section>
 
-            <div className="two-col wide-left">
+            <div className="two-col wide-left" hidden={prefs.charts===false} style={prefs.charts===false?{display:"none"}:undefined}>
                 <section className="panel">
                     <h2 className="panel-title">Performance trend</h2>
                     <p className="muted small-text">Estimated average score of each completed interview.</p>
@@ -170,7 +174,7 @@ export default function Dashboard() {
                 </section>
             </div>
 
-            <div className="two-col">
+            <div className="two-col" hidden={prefs.activity===false} style={prefs.activity===false?{display:"none"}:undefined}>
                 <section className="panel">
                     <h2 className="panel-title">Job role distribution</h2>
                     {roles.length ? (

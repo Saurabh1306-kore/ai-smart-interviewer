@@ -116,6 +116,9 @@ export default function HomePage() {
                         <Link className="btn btn-lg" to="/setup">
                             <Play size={18} /> Start mock interview
                         </Link>
+                        <Link className="btn btn-lg secondary" to="/coach">Career coach</Link>
+                        <Link className="btn btn-lg secondary" to="/coding">Coding studio</Link>
+                        <Link className="btn btn-lg secondary" to="/rounds">Multi-round studio</Link>
                         <Link className="btn btn-lg secondary" to="/dashboard">
                             View dashboard
                         </Link>

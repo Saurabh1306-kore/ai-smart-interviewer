@@ -1,0 +1,4 @@
+import test from "node:test";import assert from "node:assert/strict";import {makePlan,progress} from "../frontend/src/pages/careerLogic.mjs";
+test("durations and daily budget",()=>{for(const days of [7,15,30]){const p=makePlan("AI/ML Engineer",days,60,["SQL"],"2026-12-01");assert.equal(p.length,days);assert.ok(p.every(d=>d.tasks.reduce((s,t)=>s+t.minutes,0)===60));assert.match(p[0].tasks[0].title,/SQL/);}});
+test("calendar rollover",()=>{const p=makePlan("HR Interview",7,30,[],"2026-12-29");assert.equal(p[6].date,"2027-01-04");});
+test("progress and invalid input",()=>{const p=makePlan("Python Developer",7,90,[],"2026-12-01");assert.equal(progress(p,["0-0","0-0","unknown"]).count,1);assert.equal(progress(p,p.flatMap(d=>d.tasks.map(t=>t.id))).percent,100);assert.throws(()=>makePlan("invalid",7,30,[],"2026-12-01"));});

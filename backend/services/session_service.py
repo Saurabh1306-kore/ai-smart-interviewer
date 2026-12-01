@@ -1,3 +1,4 @@
+from backend.services.interview_intelligence import summarize
 import json
 from datetime import datetime, timezone, timedelta
 
@@ -130,6 +131,19 @@ def select_next_question(db, session, previous=None, feedback=None, exclude_curr
             else:
                 session.selection_reason = "Follow-up on previous topic"
             preferred = related
+    if previous is not None and session.adaptive_enabled and len(preferred) > 1:
+        history = db.query(InterviewResponse).filter_by(session_id=session.id).order_by(InterviewResponse.id.desc()).limit(10).all()
+        from collections import Counter
+        needs = Counter()
+        for item in history:
+            needs.update(set(str(k).lower().strip() for k in json.loads(item.feedback or "{}").get("missing_keywords", []) if str(k).strip()))
+        def memory_rank(row):
+            text = str(row["Question"]).lower() + " " + str(row["Expected_Keywords"]).lower()
+            return sum(weight for key, weight in needs.items() if key in text)
+        ranks = preferred.apply(memory_rank, axis=1)
+        if ranks.max() > 0:
+            preferred = preferred[ranks == ranks.max()]
+            session.selection_reason = "Follow-up targeting concepts from recent answers"
     return preferred.sample(1).iloc[0].to_dict()
 
 
@@ -211,7 +225,7 @@ def get_session(db, session_id):
         session_id
     )
 
-    if session is None:
+    if session is None or not db.info.get("owner_id") or session.owner_id != db.info["owner_id"]:
 
         raise HTTPException(
             status_code=404,
@@ -270,6 +284,7 @@ def start_interview(db, request):
 
     session = InterviewSession(
 
+        owner_id=db.info["owner_id"],
         candidate_name=request.candidate_name,
 
         job_role=request.job_role,
@@ -611,6 +626,7 @@ def get_results(db, session_id):
         "answers_requiring_review": review_count,
 
         "answers": answer_details,
+        "interview_intelligence": summarize(answer_details),
 
         "evaluation_notice": (
             "Scores are experimental ML estimates, "

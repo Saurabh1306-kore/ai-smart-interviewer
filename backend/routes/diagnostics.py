@@ -3,7 +3,8 @@ import hashlib
 from backend.services.review_policy import POLICY_VERSION
 import json
 from collections import Counter
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
+from backend.routes.accounts import authenticated_db
 from fastapi.responses import FileResponse
 from backend.config import PROJECT_ROOT, MODEL_CONFIG_PATH
 
@@ -34,3 +35,17 @@ def graph(name: str):
     if name not in allowed or not (graphs / name).is_file():
         raise HTTPException(404, "Graph not found")
     return FileResponse(graphs / name, media_type="image/png")
+
+
+@router.get("/research")
+def phase35_research(db=Depends(authenticated_db)):
+    folder = PROJECT_ROOT / "reports" / "phase35_research"
+    try:
+        summary = json.loads((folder / "summary.json").read_text(encoding="utf-8"))
+        human_path = folder / "human_validation_summary.json"
+        human = json.loads(human_path.read_text(encoding="utf-8")) if human_path.exists() else {"status": "Pending"}
+        with (folder / "model_comparison.csv").open(encoding="utf-8-sig", newline="") as f:
+            comparison = list(csv.DictReader(f))
+        return {"summary": summary, "human": human, "comparison": comparison}
+    except (OSError, ValueError) as exc:
+        raise HTTPException(503, "Research reports unavailable") from exc

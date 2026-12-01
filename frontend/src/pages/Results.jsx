@@ -1,3 +1,4 @@
+import InterviewIntelligence from "../components/InterviewIntelligence";
 import { useEffect, useState } from "react";
 import { SessionPerformance } from "../components/PerformanceInsights";
 import StarCoaching from "../components/StarCoaching";
@@ -93,6 +94,7 @@ export default function ResultsPage() {
             )}
 
             <SessionPerformance data={data} id={id} />
+            <InterviewIntelligence data={data} />
             <section className="results-hero">
                 <div className="panel results-score">
                     <ScoreRing

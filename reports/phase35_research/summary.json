@@ -1,0 +1,18 @@
+{
+  "scope": "Experimental synthetic-data benchmark; not independent human validation or direct production model comparison",
+  "dataset_sha256": "0a50916827edf0de0a9c1165d2529186691784f98fea617027a889d99a48c5ca",
+  "original_rows": 6300,
+  "deduplicated_rows": 6061,
+  "train": 4847,
+  "test": 1214,
+  "group_overlap": 0,
+  "selected_model": "SVM",
+  "accuracy": 0.8813838550247117,
+  "macro_f1": 0.8833655221400152,
+  "MAE": 13.861809083760566,
+  "RMSE": 17.9323718791057,
+  "R2": 0.7014072043513071,
+  "ECE": 0.025519750193544428,
+  "human_review_rows_marked_completed": 0,
+  "human_sample_rows": 210
+}

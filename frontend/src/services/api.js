@@ -20,6 +20,8 @@ api.interceptors.request.use(config => {
         const password = sessionStorage.getItem("interviewer_demo_password");
         if (password) config.headers["X-Demo-Password"] = password;
     }
+    const token=sessionStorage.getItem("aisi_account_token");
+    if(token) config.headers.Authorization=`Bearer ${token}`;
     return config;
 });
 export const verifyDemoAccess = async () => (await api.get("/api/demo/access")).data;
@@ -112,4 +114,5 @@ export const downloadInterviewReport = async (id) => {
 };
 
 export const navigateQuestion = async (id, data) => (await api.post(`/api/interview/${id}/navigate`, data)).data;
+export const accountRequest=async(method,path,data)=>(await api({method,url:"/api/accounts/"+path,data})).data;
 

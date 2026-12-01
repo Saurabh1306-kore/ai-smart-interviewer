@@ -27,6 +27,8 @@ class InterviewSession(Base):
 
     id = Column(Integer, primary_key=True)
 
+    owner_id = Column(String, ForeignKey("accounts.id"), nullable=True, index=True)
+
     candidate_name = Column(String, nullable=False)
 
     job_role = Column(String, nullable=False)
@@ -121,3 +123,18 @@ class InterviewResponse(Base):
         "InterviewSession",
         back_populates="responses"
     )
+
+class Account(Base):
+    __tablename__ = "accounts"
+    id = Column(String, primary_key=True)
+    username = Column(String, unique=True, nullable=False)
+    password_hash = Column(String, nullable=False)
+    name = Column(String, nullable=False)
+    target_role = Column(String, default="")
+
+class AccountToken(Base):
+    __tablename__ = "account_tokens"
+    digest = Column(String, primary_key=True)
+    owner_id = Column(String, ForeignKey("accounts.id"), nullable=False, index=True)
+    expires = Column(Float, nullable=False)
+

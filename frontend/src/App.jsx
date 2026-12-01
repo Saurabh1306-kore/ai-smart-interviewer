@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import { verifyDemoAccess } from "./services/api";
+import AccountGate from "./components/AccountGate";
 import Layout from "./components/Layout";
 import LoginScreen from "./components/LoginScreen";
 import { PageSkeleton } from "./components/ui";
@@ -9,6 +10,9 @@ import HomePage from "./pages/Home";
 import InterviewSetup from "./pages/InterviewSetup";
 
 // Heavier pages are split into separate files and loaded on demand.
+const CareerCoach = lazy(() => import("./pages/CareerCoach"));
+const CodingStudio = lazy(() => import("./pages/CodingStudio"));
+const RoundStudio = lazy(() => import("./pages/RoundStudio"));
 const LearningCenter = lazy(() => import("./pages/LearningCenter"));
 const AssessmentCenter = lazy(() => import("./pages/AssessmentCenter"));
 const ResumeIntelligence = lazy(() => import("./pages/ResumeIntelligence"));
@@ -59,7 +63,7 @@ function DemoGate({children}) {
 // ==========================================
 
 export default function App() {
-    return <DemoGate><InterviewApplication /></DemoGate>;
+    return <DemoGate><AccountGate><InterviewApplication /></AccountGate></DemoGate>;
 }
 
 function InterviewApplication() {
@@ -71,6 +75,9 @@ function InterviewApplication() {
                     <Routes>
                         <Route path="/" element={<HomePage />} />
 
+                        <Route path="/coach" element={<CareerCoach />} />
+                        <Route path="/coding" element={<CodingStudio />} />
+                        <Route path="/rounds" element={<RoundStudio />} />
                         <Route path="/learning" element={<LearningCenter />} />
                         <Route path="/assessments" element={<AssessmentCenter />} />
                         <Route path="/resume" element={<ResumeIntelligence />} />

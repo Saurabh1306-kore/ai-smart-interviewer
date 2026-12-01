@@ -62,3 +62,10 @@ human_validation_sample*.csv
 
 /phase18_onnx_results.json
 /phase18_pytorch_results.json
+
+/datasets/training/phase35_private/
+/reports/phase35_research/test_predictions.csv
+/reports/phase36/
+/phase36_quality.py
+/phase36_inventory.txt
+

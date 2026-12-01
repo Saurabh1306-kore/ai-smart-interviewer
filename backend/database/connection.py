@@ -38,6 +38,9 @@ def init_db():
     Base.metadata.create_all(bind=engine)
     with engine.begin() as conn:
         columns = {c["name"] for c in inspect(conn).get_columns("interview_sessions")}
+        if "owner_id" not in columns:
+            conn.execute(text("ALTER TABLE interview_sessions ADD COLUMN owner_id VARCHAR REFERENCES accounts(id)"))
+        conn.execute(text("CREATE INDEX IF NOT EXISTS ix_interview_sessions_owner_id ON interview_sessions(owner_id)"))
         if "duration_minutes" not in columns:
             conn.execute(text("ALTER TABLE interview_sessions ADD COLUMN duration_minutes INTEGER"))
         if "deadline_at" not in columns:

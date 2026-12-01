@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 class AnswerEvaluationRequest(BaseModel):
 
     question_id: str = Field(
-        min_length=1,
+        min_length=1, max_length=100,
         examples=["Q0001"]
     )
 
@@ -27,7 +27,7 @@ class StartInterviewRequest(BaseModel):
         max_length=100
     )
 
-    job_role: str
+    job_role: str = Field(min_length=1, max_length=100)
 
     difficulty: Literal[
         "Beginner",
@@ -35,7 +35,7 @@ class StartInterviewRequest(BaseModel):
         "Advanced"
     ] = "Beginner"
 
-    topic: str | None = None
+    topic: str | None = Field(default=None, max_length=200)
 
     interview_mode: Literal[
         "Text",
@@ -65,7 +65,7 @@ class StartInterviewRequest(BaseModel):
 
 class SubmitAnswerRequest(BaseModel):
 
-    question_id: str = Field(min_length=1)
+    question_id: str = Field(min_length=1, max_length=100)
 
     candidate_answer: str = Field(
         min_length=1,

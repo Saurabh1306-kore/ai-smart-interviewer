@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from backend.database.connection import get_db
+from backend.routes.accounts import authenticated_db
 
 from backend.database.models import (
     InterviewSession,
@@ -20,12 +20,12 @@ router = APIRouter(
 
 @router.get("/history")
 def interview_history(
-    db: Session = Depends(get_db)
+    db: Session = Depends(authenticated_db)
 ):
 
     sessions = db.query(
         InterviewSession
-    ).order_by(
+    ).filter(InterviewSession.owner_id == db.info["owner_id"]).order_by(
         InterviewSession.id.desc()
     ).all()
 
@@ -40,12 +40,12 @@ def interview_history(
 
 @router.get("/stats")
 def dashboard_statistics(
-    db: Session = Depends(get_db)
+    db: Session = Depends(authenticated_db)
 ):
 
     sessions = db.query(
         InterviewSession
-    ).all()
+    ).filter(InterviewSession.owner_id == db.info["owner_id"]).all()
 
     completed = [
         s for s in sessions
@@ -54,7 +54,7 @@ def dashboard_statistics(
 
     responses = db.query(
         InterviewResponse
-    ).all()
+    ).join(InterviewSession).filter(InterviewSession.owner_id == db.info["owner_id"]).all()
 
     scores = [
         r.predicted_score

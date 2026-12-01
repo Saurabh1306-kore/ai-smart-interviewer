@@ -1,0 +1,7 @@
+Model,CV_Macro_F1,Parameters
+Logistic Regression,0.7377178726542746,"{""model__C"": 0.1}"
+Naive Bayes,0.7233120422064463,"{""model__var_smoothing"": 1e-09}"
+KNN,0.8822452882892239,"{""model__n_neighbors"": 5}"
+SVM,0.8871840326466859,"{""model__C"": 10}"
+Decision Tree,0.8373191527551976,"{""model__max_depth"": 10}"
+Voting Ensemble,0.8699074333826902,"{""model__knn__n_neighbors"": 5}"

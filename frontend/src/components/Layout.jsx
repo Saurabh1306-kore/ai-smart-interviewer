@@ -1,3 +1,5 @@
+import PremiumTools from "./PremiumTools";
+import { accountLocal, accountSession } from "../services/accountStorage";
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { BarChart3, Brain, History, Home, Mic } from "lucide-react";
@@ -13,7 +15,7 @@ const NAV = [
 
 function readStored(key, fallback) {
     try {
-        return window.localStorage.getItem(key) ?? fallback;
+        return accountLocal.getItem(key) ?? fallback;
     } catch {
         return fallback;
     }
@@ -21,7 +23,7 @@ function readStored(key, fallback) {
 
 function writeStored(key, value) {
     try {
-        window.localStorage.setItem(key, value);
+        accountLocal.setItem(key, value);
     } catch {
         /* storage can be unavailable; the preference simply is not saved */
     }
@@ -115,7 +117,7 @@ export default function Layout({ children }) {
                 </div>
 
                 <nav className="nav">
-                    {[["Workspace", NAV.slice(0,1)], ["Interview studio", [...NAV.slice(1,2), {to:"/resume",label:"Resume & Job Intelligence",Glyph:Brain}]], ["Assessments", [{to:"/assessments",label:"Assessment Center",Glyph:Brain}]], ["Learning", [{to:"/learning",label:"Learning Center",Glyph:Brain}]], ["Insights", NAV.slice(2,4)], ["System", NAV.slice(4)]].map(([group, items]) => <div className="pro-nav-group" key={group}><span className="pro-nav-heading">{group}</span>{items.map(({ to, label, Glyph, end }) => (
+                    {[["Workspace", NAV.slice(0,1)], ["Interview studio", [...NAV.slice(1,2), {to:"/resume",label:"Resume & Job Intelligence",Glyph:Brain},{to:"/rounds",label:"Multi-round Studio",Glyph:Mic}]], ["Assessments", [{to:"/assessments",label:"Assessment Center",Glyph:Brain},{to:"/coding",label:"Coding Studio",Glyph:Brain}]], ["Learning", [{to:"/learning",label:"Learning Center",Glyph:Brain},{to:"/coach",label:"Career Coach",Glyph:Brain}]], ["Insights", NAV.slice(2,4)], ["System", NAV.slice(4)]].map(([group, items]) => <div className="pro-nav-group" key={group}><span className="pro-nav-heading">{group}</span>{items.map(({ to, label, Glyph, end }) => (
                         <NavLink key={to} to={to} end={end} className="nav-link" data-tip={label}>
                             <Glyph size={20} />
                             <span className="nav-label">{label}</span>
@@ -150,7 +152,7 @@ export default function Layout({ children }) {
             </aside>
 
             <main className="main" id="main">
-                <div className="main-inner"><div className="pro-topbar"><span>Workspace / {NAV.find(n => n.to === location.pathname)?.label || (location.pathname.startsWith("/interview/") ? "Live interview" : location.pathname.startsWith("/results/") ? "Results" : "Overview")}</span><span className="pro-version">V4 Pro · Development</span></div>{children}</div>
+                <div className="main-inner"><div className="pro-topbar"><span>Workspace / {NAV.find(n => n.to === location.pathname)?.label || (location.pathname.startsWith("/interview/") ? "Live interview" : location.pathname.startsWith("/results/") ? "Results" : "Overview")}</span><span className="pro-version">V5 Professional Plus · Development</span></div><PremiumTools />{children}</div>
             </main>
         </div>
     );

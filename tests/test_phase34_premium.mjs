@@ -1,0 +1,2 @@
+import test from "node:test";import assert from "node:assert/strict";import {modules,searchModules} from "../frontend/src/components/premiumLogic.mjs";
+test("all modules and unique routes",()=>{assert.equal(searchModules("").length,11);assert.equal(new Set(modules.map(m=>m[1])).size,11)});test("case insensitive multiword search",()=>assert.equal(searchModules("PYTHON DSA")[0][1],"/coding"));test("no matches",()=>assert.deepEqual(searchModules("xyznotfound"),[]));

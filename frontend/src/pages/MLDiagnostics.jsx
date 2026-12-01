@@ -1,3 +1,4 @@
+import ResearchPanel from "../components/ResearchPanel";
 import { useEffect, useRef, useState } from "react";
 import {
     Bar, BarChart, CartesianGrid, Cell, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis
@@ -123,7 +124,7 @@ function Graph({ name }) {
     );
 }
 
-export default function MLDiagnostics() {
+function ExistingMLDiagnostics() {
     const [d, setD] = useState(null);
     const [error, setError] = useState(false);
     const [tab, setTab] = useState("overview");
@@ -451,3 +452,5 @@ export default function MLDiagnostics() {
         </>
     );
 }
+
+export default function MLDiagnostics(){return <><ResearchPanel/><ExistingMLDiagnostics/></>}

@@ -131,6 +131,7 @@ class Account(Base):
     password_hash = Column(String, nullable=False)
     name = Column(String, nullable=False)
     target_role = Column(String, default="")
+    suspended = Column(Boolean, nullable=False, default=False, server_default="0")
 
 class AccountToken(Base):
     __tablename__ = "account_tokens"
@@ -138,3 +139,16 @@ class AccountToken(Base):
     owner_id = Column(String, ForeignKey("accounts.id"), nullable=False, index=True)
     expires = Column(Float, nullable=False)
 
+class AdminAudit(Base):
+    __tablename__ = "admin_audit"
+    id = Column(Integer, primary_key=True)
+    actor_id = Column(String, nullable=False)
+    target_id = Column(String, nullable=False)
+    action = Column(String, nullable=False)
+    created_at = Column(DateTime, default=utc_now)
+
+class GamePrivacy(Base):
+    __tablename__ = "game_privacy"
+    owner_id = Column(String, ForeignKey("accounts.id"), primary_key=True)
+    opt_in = Column(Boolean, nullable=False, default=False)
+    alias = Column(String(40), nullable=False, default="")

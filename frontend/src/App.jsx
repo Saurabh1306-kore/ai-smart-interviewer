@@ -1,3 +1,7 @@
+import CareerPortfolio from "./pages/CareerPortfolio";
+import LanguageProvider from "./components/LanguageProvider";
+import MultilingualPractice from "./pages/MultilingualPractice";
+import Rewards from "./pages/Rewards";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
@@ -10,6 +14,8 @@ import HomePage from "./pages/Home";
 import InterviewSetup from "./pages/InterviewSetup";
 
 // Heavier pages are split into separate files and loaded on demand.
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const QuestionGenerator = lazy(() => import("./pages/QuestionGenerator"));
 const CareerCoach = lazy(() => import("./pages/CareerCoach"));
 const CodingStudio = lazy(() => import("./pages/CodingStudio"));
 const RoundStudio = lazy(() => import("./pages/RoundStudio"));
@@ -70,11 +76,16 @@ function InterviewApplication() {
 
     return (
         <BrowserRouter>
-            <Layout>
+            <LanguageProvider><Layout>
                 <Suspense fallback={<PageSkeleton />}>
                     <Routes>
                         <Route path="/" element={<HomePage />} />
 
+                        <Route path="/admin" element={<AdminDashboard />} />
+                        <Route path="/languages" element={<MultilingualPractice />} />
+                        <Route path="/portfolio" element={<CareerPortfolio />} />
+                        <Route path="/rewards" element={<Rewards />} />
+                        <Route path="/generate" element={<QuestionGenerator />} />
                         <Route path="/coach" element={<CareerCoach />} />
                         <Route path="/coding" element={<CodingStudio />} />
                         <Route path="/rounds" element={<RoundStudio />} />
@@ -102,7 +113,7 @@ function InterviewApplication() {
                         <Route path="*" element={<HomePage />} />
                     </Routes>
                 </Suspense>
-            </Layout>
+            </Layout></LanguageProvider>
         </BrowserRouter>
     );
 }

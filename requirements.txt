@@ -158,3 +158,4 @@ websockets==17.4
 widgetsnbextension==4.0.16
 
 reportlab==5.1.2
+psycopg[binary]==3.2.13

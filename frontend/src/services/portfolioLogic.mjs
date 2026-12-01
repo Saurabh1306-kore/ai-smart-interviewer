@@ -1,0 +1,6 @@
+export const escapeHtml = v => String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+export function summarizeLocal(coding=[],basic=[],advanced={},learning={},coach=null){
+ const arr=x=>Array.isArray(x)?x:[];
+ return {coding:new Set(arr(coding).filter(x=>x.total>0&&x.passed===x.total).map(x=>x.id)).size, assessments:arr(basic).length+arr(advanced?.history).length, flashcards:Object.keys(learning?.cards||{}).length, roadmap:coach?`${arr(coach.done).length} recorded completions`:'No plan recorded'};
+}
+export function htmlDocument(sections){return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Career Portfolio</title><style>body{font:16px system-ui;color:#172554;max-width:800px;margin:40px auto;padding:24px}section{border-bottom:1px solid #ddd;padding:12px 0;break-inside:avoid}p{white-space:pre-wrap;overflow-wrap:anywhere}h2{font-size:18px} @media print{body{margin:0;padding:0}}</style></head><body><h1>Career Portfolio</h1>${sections.map(([title,value])=>`<section><h2>${escapeHtml(title)}</h2><p>${escapeHtml(value)}</p></section>`).join('')}<footer>Self-reported details and experimental practice metrics; not a certification.</footer></body></html>`;}

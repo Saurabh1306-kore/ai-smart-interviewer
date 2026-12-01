@@ -8,7 +8,13 @@ export const challenges = [
 ["unique","Advanced","Arrays","Print distinct integers in first occurrence order, separated by spaces.","print(*dict.fromkeys(map(int,input().split())))",[["3 1 3 2","3 1 2"],["1 1","1"],["-1 0 -1","-1 0"]],"Track seen values."],
 ["brackets","Advanced","Stacks","Read a string containing only parentheses. Print YES if balanced, otherwise NO.","n=0\nok=True\nfor c in input():\n n+=1 if c=='(' else -1\n if n<0:ok=False\nprint('YES' if ok and n==0 else 'NO')",[["(())","YES"],[")(","NO"],["(()","NO"]],"Track balance and reject negative prefixes."],
 ["subarray","Advanced","Arrays","Read nonempty integers and print the maximum contiguous subarray sum.","a=list(map(int,input().split()))\nbest=cur=a[0]\nfor x in a[1:]:\n cur=max(x,cur+x)\n best=max(best,cur)\nprint(best)",[["-2 3 -1 4","6"],["-5 -2 -9","-2"],["1 2 3","6"]],"Use Kadane's algorithm."]
+,
+["palindrome", "Beginner", "Strings", "Print YES if the input line equals its reverse, otherwise NO.", "s=input()\nprint(\"YES\" if s==s[::-1] else \"NO\")", [["level", "YES"], ["abc", "NO"], ["", "YES"]], "Compare with reverse."],
+["frequency", "Intermediate", "Arrays", "Read integers on line one and a target on line two. Print its occurrence count.", "a=list(map(int,input().split()))\nprint(a.count(int(input())))", [["1 2 2\n2", "2"], ["1\n0", "0"], ["-1 -1\n-1", "2"]], "Count matching values."],
+["binary", "Advanced", "Searching", "Read sorted distinct integers and a target on the next line. Print its zero-based index or -1.", "from bisect import bisect_left\na=list(map(int,input().split()))\nx=int(input())\ni=bisect_left(a,x)\nprint(i if i<len(a) and a[i]==x else -1)", [["1 3 5\n5", "2"], ["1 3\n2", "-1"], ["\n1", "-1"]], "Halve the search interval."],
+["prefix", "Intermediate", "Arrays", "Read integers and print their running sums separated by spaces.", "from itertools import accumulate\nprint(*accumulate(map(int,input().split())))", [["1 2 3", "1 3 6"], ["-2 2", "-2 0"], ["0", "0"]], "Maintain a running total."],
+["anagram", "Intermediate", "Strings", "Read two lines. Print YES if they contain the same characters with the same counts, otherwise NO.", "print(\"YES\" if sorted(input())==sorted(input()) else \"NO\")", [["abc\ncba", "YES"], ["aa\na", "NO"], ["\n", "YES"]], "Compare character counts."],
+["pairs", "Advanced", "Hashing", "Read integers and a target on the next line. Print YES if two distinct positions sum to target, otherwise NO.", "a=list(map(int,input().split()))\nt=int(input())\ns=set()\nok=False\nfor x in a:\n if t-x in s:ok=True\n s.add(x)\nprint(\"YES\" if ok else \"NO\")", [["2 7 9\n9", "YES"], ["4\n8", "NO"], ["4 4\n8", "YES"]], "Track complements in a set."]
 ].map(([id,level,topic,prompt,solution,cases,hint])=>({id,level,topic,prompt,solution,cases,hint}));
 export const normalize = s => String(s).replace(/\r\n/g,"\n").trim();
 export const passed = (actual,expected) => normalize(actual)===normalize(expected);
-

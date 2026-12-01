@@ -1,3 +1,4 @@
+import ConversationPanel from "../components/ConversationPanel";
 import InterviewIntelligence from "../components/InterviewIntelligence";
 import { useEffect, useState } from "react";
 import { SessionPerformance } from "../components/PerformanceInsights";
@@ -95,6 +96,7 @@ export default function ResultsPage() {
 
             <SessionPerformance data={data} id={id} />
             <InterviewIntelligence data={data} />
+            {completed && <ConversationPanel data={data} />}
             <section className="results-hero">
                 <div className="panel results-score">
                     <ScoreRing

@@ -12,3 +12,5 @@ ReactDOM.createRoot(
         <App />
     </React.StrictMode>
 );
+
+import "./services/pwa.js";

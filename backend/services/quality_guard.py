@@ -34,7 +34,8 @@ async def quality_guard(request,call_next):
     response=await call_next(request)
     response.headers['X-Content-Type-Options']='nosniff'
     response.headers['Referrer-Policy']='no-referrer'
+    response.headers['X-Frame-Options']='DENY'
+    response.headers['Permissions-Policy']='geolocation=(), payment=(), usb=()'
     if path.startswith('/api/'): response.headers['Cache-Control']='no-store'
     logging.getLogger('quality').info(json.dumps({'method':request.method,'status':response.status_code,'elapsed_ms':round((time.monotonic()-start)*1000,1)}))
     return response
-

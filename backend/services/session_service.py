@@ -1,4 +1,5 @@
 from backend.services.interview_intelligence import summarize
+from backend.services.conversation import conversation
 import json
 from datetime import datetime, timezone, timedelta
 
@@ -627,6 +628,7 @@ def get_results(db, session_id):
 
         "answers": answer_details,
         "interview_intelligence": summarize(answer_details),
+        "conversation": conversation(answer_details),
 
         "evaluation_notice": (
             "Scores are experimental ML estimates, "

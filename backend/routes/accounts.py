@@ -1,4 +1,4 @@
-import hashlib, secrets, time, re, uuid
+import hashlib, secrets, time, re, uuid, os
 from fastapi import APIRouter, Depends, HTTPException, Header
 from pydantic import BaseModel, Field
 from sqlalchemy.exc import IntegrityError
@@ -23,12 +23,17 @@ def authenticated_db(db=Depends(get_db), authorization: str = Header(default="")
     token = db.get(AccountToken, digest(authorization[7:]))
     if not token or token.expires <= time.time() or not db.get(Account, token.owner_id):
         raise HTTPException(401, "Session expired or invalid")
+    if db.get(Account, token.owner_id).suspended:
+        raise HTTPException(401, "Account suspended")
     db.info["owner_id"] = token.owner_id
     db.info["token_digest"] = token.digest
     return db
 
+def is_admin(account_id):
+    return bool(account_id and account_id == os.getenv("ADMIN_ACCOUNT_ID", ""))
+
 def public(a):
-    return {"id":a.id,"username":a.username,"name":a.name,"target_role":a.target_role}
+    return {"id":a.id,"username":a.username,"name":a.name,"target_role":a.target_role,"is_admin":is_admin(a.id)}
 
 class Credentials(BaseModel):
     username: str = Field(min_length=3,max_length=40)
@@ -59,7 +64,7 @@ def register(data: Registration, db=Depends(get_db)):
 def login(data: Credentials, db=Depends(get_db)):
     a=db.query(Account).filter_by(username=data.username.lower().strip()).first()
     valid=matches(data.password,a.password_hash) if a else matches(data.password,"00"*16+":"+"00"*32)
-    if not a or not valid: raise HTTPException(401,"Invalid credentials")
+    if not a or not valid or a.suspended: raise HTTPException(401,"Invalid credentials")
     token=secrets.token_urlsafe(32)
     db.query(AccountToken).filter(AccountToken.expires<=time.time()).delete()
     db.add(AccountToken(digest=digest(token),owner_id=a.id,expires=time.time()+28800)); db.commit()
@@ -91,5 +96,6 @@ def delete(data: Password, db=Depends(authenticated_db)):
     a=db.get(Account,db.info["owner_id"])
     if not matches(data.password,a.password_hash): raise HTTPException(403,"Incorrect password")
     for row in db.query(InterviewSession).filter_by(owner_id=a.id).all(): db.delete(row)
+    from backend.database.models import GamePrivacy
+    db.query(GamePrivacy).filter_by(owner_id=a.id).delete()
     db.query(AccountToken).filter_by(owner_id=a.id).delete(); db.delete(a); db.commit(); return {"ok":True}
-

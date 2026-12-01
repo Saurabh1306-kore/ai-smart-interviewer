@@ -1,3 +1,4 @@
+import { ConversationPrompt } from "../components/ConversationPanel";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { ArrowRight, Flag, Send, Volume2 } from "lucide-react";
@@ -215,6 +216,7 @@ export default function LiveInterview() {
 
             <div className={`live-workspace ${showCamera ? "with-camera" : ""}`}>
                 <div className="live-main">
+                    {!feedback && question && inProgress && experience === "practice" && <ConversationPrompt key={question.Question_ID} session={session} personality={personality} question={question} answer={answer} />}
                     {feedback ? (
                         <section className="panel feedback-panel" aria-live="polite">
                             <div className="feedback-top">

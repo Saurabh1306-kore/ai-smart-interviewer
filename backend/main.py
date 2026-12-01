@@ -58,6 +58,8 @@ def preload_production_models():
 
 from backend.services.quality_guard import quality_guard
 app.middleware("http")(quality_guard)
+from backend.services.body_limit import BodyLimitMiddleware
+app.add_middleware(BodyLimitMiddleware)
 
 app.add_middleware(
     CORSMiddleware,
@@ -123,3 +125,7 @@ from backend.routes import dashboard
 app.include_router(dashboard.router)
 from backend.routes import diagnostics
 app.include_router(diagnostics.router)
+from backend.routes import admin
+app.include_router(admin.router)
+from backend.routes import gamification
+app.include_router(gamification.router)

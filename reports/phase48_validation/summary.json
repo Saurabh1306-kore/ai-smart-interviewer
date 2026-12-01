@@ -1,0 +1,35 @@
+{
+  "scope": "Synthetic grouped cross-validation; exploratory, not independent human validation",
+  "human_validation": "Pending",
+  "production_models_changed": false,
+  "rows": 6300,
+  "deduplicated_rows": 6061,
+  "group_overlap": 0,
+  "folds": 5,
+  "seed": 48,
+  "dataset_sha256": "0a50916827edf0de0a9c1165d2529186691784f98fea617027a889d99a48c5ca",
+  "python": "3.12.13",
+  "sklearn": "1.9.1",
+  "models": {
+    "KNN": {
+      "accuracy": 0.892426992245504,
+      "precision": 0.8954968634384605,
+      "recall": 0.8934542273393135,
+      "f1": 0.8943394957987288,
+      "n": 6061
+    },
+    "SVM": {
+      "accuracy": 0.8977066490678106,
+      "precision": 0.8997429001446756,
+      "recall": 0.8989504926966573,
+      "f1": 0.8992865206419148,
+      "n": 6061
+    }
+  },
+  "regression_mean": {
+    "MAE": 13.981106369429153,
+    "MSE": 317.88517403917484,
+    "RMSE": 17.822618877759943,
+    "R2": 0.7039193181406245
+  }
+}

@@ -1,3 +1,5 @@
+import {useLanguage,LanguageSelector} from "./LanguageProvider";
+import api from "../services/api";
 import PremiumTools from "./PremiumTools";
 import { accountLocal, accountSession } from "../services/accountStorage";
 import { useEffect, useState } from "react";
@@ -31,6 +33,9 @@ function writeStored(key, value) {
 
 export default function Layout({ children }) {
     const location = useLocation();
+    const {t}=useLanguage();
+    const [admin,setAdmin]=useState(false);
+    useEffect(()=>{let live=true; api.get("/api/accounts/me").then(r=>{if(live)setAdmin(r.data.is_admin===true)}).catch(()=>{});return()=>{live=false}},[]);
     const [collapsed, setCollapsed] = useState(() => readStored("aisi_sidebar", "open") === "collapsed");
     const [mobileOpen, setMobileOpen] = useState(false);
     const [theme, setTheme] = useState(() =>
@@ -117,10 +122,11 @@ export default function Layout({ children }) {
                 </div>
 
                 <nav className="nav">
-                    {[["Workspace", NAV.slice(0,1)], ["Interview studio", [...NAV.slice(1,2), {to:"/resume",label:"Resume & Job Intelligence",Glyph:Brain},{to:"/rounds",label:"Multi-round Studio",Glyph:Mic}]], ["Assessments", [{to:"/assessments",label:"Assessment Center",Glyph:Brain},{to:"/coding",label:"Coding Studio",Glyph:Brain}]], ["Learning", [{to:"/learning",label:"Learning Center",Glyph:Brain},{to:"/coach",label:"Career Coach",Glyph:Brain}]], ["Insights", NAV.slice(2,4)], ["System", NAV.slice(4)]].map(([group, items]) => <div className="pro-nav-group" key={group}><span className="pro-nav-heading">{group}</span>{items.map(({ to, label, Glyph, end }) => (
-                        <NavLink key={to} to={to} end={end} className="nav-link" data-tip={label}>
+                    {admin && <NavLink to="/admin">{t("Administrator Dashboard")}</NavLink>}
+                    {[["Workspace", NAV.slice(0,1)], ["Interview studio", [...NAV.slice(1,2), {to:"/resume",label:"Resume & Job Intelligence",Glyph:Brain},{to:"/rounds",label:"Multi-round Studio",Glyph:Mic},{to:"/generate",label:"Question Generator",Glyph:Brain},{to:"/languages",label:"Multilingual Practice",Glyph:Mic}]], ["Assessments", [{to:"/assessments",label:"Assessment Center",Glyph:Brain},{to:"/coding",label:"Coding Studio",Glyph:Brain}]], ["Learning", [{to:"/learning",label:"Learning Center",Glyph:Brain},{to:"/coach",label:"Career Coach",Glyph:Brain}]], ["Insights", [...NAV.slice(2,4), {to:"/portfolio",label:"Career Portfolio",Glyph:Brain},{to:"/rewards",label:"Rewards & Leaderboard",Glyph:Brain}]], ["System", NAV.slice(4)]].map(([group, items]) => <div className="pro-nav-group" key={group}><span className="pro-nav-heading">{t(group)}</span>{items.map(({ to, label, Glyph, end }) => (
+                        <NavLink key={to} to={to} end={end} className="nav-link" data-tip={t(label)}>
                             <Glyph size={20} />
-                            <span className="nav-label">{label}</span>
+                            <span className="nav-label">{t(label)}</span>
                         </NavLink>
                     ))}</div>)}
                 </nav>
@@ -152,7 +158,7 @@ export default function Layout({ children }) {
             </aside>
 
             <main className="main" id="main">
-                <div className="main-inner"><div className="pro-topbar"><span>Workspace / {NAV.find(n => n.to === location.pathname)?.label || (location.pathname.startsWith("/interview/") ? "Live interview" : location.pathname.startsWith("/results/") ? "Results" : "Overview")}</span><span className="pro-version">V5 Professional Plus · Development</span></div><PremiumTools />{children}</div>
+                <div className="main-inner"><div className="pro-topbar"><span>Workspace / {NAV.find(n => n.to === location.pathname)?.label || (location.pathname.startsWith("/interview/") ? "Live interview" : location.pathname.startsWith("/results/") ? "Results" : "Overview")}</span><span className="pro-version">V5 Professional Plus · Development</span></div><LanguageSelector /><PremiumTools />{children}</div>
             </main>
         </div>
     );

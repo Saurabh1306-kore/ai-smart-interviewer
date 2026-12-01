@@ -21,7 +21,9 @@ MODEL_CONFIG_PATH = (
 
 DATABASE_PATH = BACKEND_DIR / "database" / "interviewer.db"
 
-DATABASE_URL = f"sqlite:///{DATABASE_PATH.as_posix()}"
+from backend.database.settings import resolve_database_url
+
+DATABASE_URL = resolve_database_url(os.getenv("DATABASE_URL"), DATABASE_PATH, os.getenv("APP_ENV", "development"))
 
 APP_NAME = "AI Smart Interviewer"
 
